@@ -100,12 +100,13 @@
     {"cours": "philo","quoi": "Extrait « Espaces publics, vies privées » d'Anne Phillips", "pour": "2026-11-27"}
   ],
 
+  "_taches_admin": "Les deux premières lignes sont les blocages décisifs : carte.py ne remonte que deux retards.",
   "taches_admin": [
-    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": true, "note": "En retard depuis la semaine 3."},
-    {"quoi": "Anglais : confirmer par MIO la date du midterm oral (8 oct ?)",   "pour": "2026-09-24", "urgent": true},
+    {"quoi": "Éthique : obtenir le lien Microsoft Bookings, puis réserver l'entrevue finale (40 %)", "pour": "2026-11-20", "urgent": true, "note": "Plus grosse note de la session, lien jamais reçu. MIO écrit avec deux plages proposées. Dernière fenêtre en personne : vendredi 4 décembre."},
+    {"quoi": "Anglais : l'oral final (30 %) a-t-il eu lieu le 26 nov., ou tombe-t-il le 3 déc. ? Vérifier sur LÉA", "pour": "2026-11-26", "urgent": true, "note": "Groupe A ou B. MIO parti le 12 novembre, sans réponse. LÉA tranche en dix secondes et décide tout le plan de la semaine 14."},
+    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": true, "note": "En retard depuis la semaine 3. COOPSCO : lundi entre 12 h 30 et 13 h 30."},
     {"quoi": "Français : demander à Julie Chamberland pourquoi le mardi 6 octobre saute au calendrier", "pour": "2026-09-29", "urgent": false},
-    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon (le PDF reçu est une version Hiver 2026)", "pour": "2026-09-25", "urgent": true},
-    {"quoi": "Éthique : s'inscrire sur Microsoft Bookings pour l'entrevue finale (40 %)", "pour": "2026-11-20", "urgent": false},
+    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon (le PDF reçu est une version Hiver 2026)", "pour": "2026-09-25", "urgent": true, "note": "À poser dans le même MIO que la demande du lien Bookings : un seul message, deux réponses."},
     {"quoi": "Anglais : vérifier les Communiqués MIO/LÉA chaque mercredi soir", "pour": "recurrent", "urgent": false}
   ]
 }
