@@ -9,6 +9,7 @@ Tout ce qu'il faut pour reconstruire le système si la session Claude est perdue
 | `donnees-session.json` | **Source de vérité unique** : horaire, blocs de travail, toutes les évaluations, lectures, tâches admin. C'est le seul fichier à modifier au quotidien. |
 | `carte.py` | Génère la carte du jour à partir du JSON. `python3 carte.py` (image), `--texte` (Slack), + une date en argument pour n'importe quel jour. |
 | `PLAN-DE-SESSION.md` | Le plan complet de la session : semaines rouges, semaine type, découpage des gros travaux, méthodes par cours, rattrapage. |
+| `notion-tableau-de-bord.md` | La version Notion du tableau de bord. La page vivante est « 🎓 Ma session — Automne 2026 » dans Notion ; ce fichier n'est qu'une trace. |
 
 ## Identifiants à conserver
 
@@ -69,8 +70,28 @@ Réglages → Routines de l'app Claude, tous les jours à 6 h 30.
    18 septembre en clair. Maintenant tout vient de `donnees-session.json` : une échéance
    qui bouge se change à un seul endroit.
 5. **Les liens d'export Canva expirent** (~16 à 24 h). Le texte, lui, reste lisible pour toujours.
-6. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
+6. **Pillow est cassé dans l'environnement Claude.** Le `PIL` du système
+   (`/usr/lib/python3/dist-packages`) n'a pas de `_imaging` compilé, et il masque toute
+   installation `pip`. `pip` vise d'ailleurs python3.13 alors que `python3` est 3.11.
+   La seule façon fiable de produire l'image :
+   `python3 -m venv venv && ./venv/bin/pip install pillow && ./venv/bin/python carte.py`.
+   La sortie `--texte`, elle, n'a besoin de rien.
+7. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
    l'environnement Claude. L'image doit être glissée à la main, ou passer par un lien.
+
+## Ce qui bloque en fin de session (au 30 novembre)
+
+Deux questions restent sans réponse et décident de la dernière semaine :
+
+- **Le lien Microsoft Bookings de l'entrevue de philo (40 %)** — MIO sans réponse depuis
+  neuf jours. Escalade prévue : secrétariat du département, en personne.
+- **L'oral final d'anglais (30 %)** — a-t-il eu lieu le 26 novembre (groupe A), ou
+  tombe-t-il le 3 décembre (groupe B) ? LÉA tranche.
+
+Et **12 évaluations passées (131 % de points) sans trace de dépôt confirmée** sur LÉA.
+Tant qu'elles y sont, l'avancement affiché par `carte.py` est une hypothèse : le script
+compte comme « jouée » toute évaluation dont la date est passée, ce qui suppose qu'elle
+a bien été remise.
 
 ## Points à confirmer auprès des profs
 

@@ -9,6 +9,67 @@ Semaine d'études et d'encadrement : **12 au 16 octobre**
 
 ---
 
+## 0. Le sprint final — 30 novembre au 15 décembre
+
+> Ajouté le 30 novembre, semaine 14. Cette section prime sur tout le reste du document :
+> le découpage jour par jour vit dans `donnees-session.json`, clé `plan_final`, et
+> `carte.py` affiche la ligne du jour sous l'étiquette `SPRINT`.
+
+**La règle unique : tout doit être prêt le dimanche 6 décembre au soir.**
+Du 7 au 11 décembre il tombe **174 %** de points en quatre jours. Rien ne s'apprend
+pendant une semaine pareille — elle ne sert qu'à repasser ce qui est déjà su.
+
+### Les deux blocages à lever aujourd'hui
+
+| Quoi | Pourquoi ça presse |
+|---|---|
+| 🔴 **Le lien Microsoft Bookings de l'entrevue de philo** | **40 %**, la plus grosse note de la session. Le MIO est sans réponse depuis neuf jours. La règle posée : *si rien n'est revenu lundi midi, on se déplace.* Secrétariat du département, pendant la fenêtre COOPSCO de 12 h 30. Prochaine fenêtre en personne sinon : vendredi 4 décembre, 11 h 35 — à sept jours de l'entrevue. |
+| 🔴 **L'oral final d'anglais a-t-il eu lieu le 26 ?** | **30 %**. Si le groupe est le B, il tombe **jeudi 3 décembre** et reste entièrement à préparer — le gros bloc du jeudi change alors complètement. LÉA tranche en dix secondes. |
+
+Et en arrière-plan : **12 évaluations passées (131 % de points) sans trace de dépôt
+confirmée** sur LÉA. Tant qu'elles y sont, l'avancement affiché est une hypothèse.
+
+### Ce qui reste à jouer
+
+| Date | Cours | Évaluation | Poids |
+|---|---|---|---|
+| ven. 4 déc. | Éthique | Test Nussbaum / Phillips | 5 % |
+| **mar. 8 déc.** | Littérature | **Dissertation terminale, en classe** | **30 %** |
+| **mer. 9 déc.** | Dév. logiciels | **Examen final** | **35 %** |
+| **jeu. 10 déc.** | Anglais | **Final Reading & Writing** | **30 %** |
+| **ven. 11 déc.** | Éthique | **Entrevue individuelle de 20 min** | **40 %** |
+| **ven. 11 déc.** | Prog. Web | **Examen final** + remise TP5 | **35 % + 4 %** |
+| mar. 15 déc. | Littérature | Cercles de discussion | 10 % |
+
+**189 points de pourcentage en douze jours.** Avec 62 % de la session déjà jouée,
+c'est là que se décide le reste.
+
+### Un final par bloc, trois passages chacun
+
+La semaine type ne change pas — chaque bloc reçoit simplement un final attitré :
+
+- **Lundi 16 h 30** → Prog. Web : le TP5, puis refaire un TP sans la correction
+- **Mardi 13 h 30** → la dissertation terminale : carnet de citations, plan chronométré
+- **Mercredi 11 h 15** → Dév. logiciels : fiche unique, puis du code **sur papier**
+- **Jeudi 12 h 30** → Anglais : le writing du midterm refait en 60 minutes chronométrées
+- **Vendredi 11 h 45 + samedi** → Philo : une réponse d'entrevue **dite à voix haute**
+- **Dimanche 16 h** → le filet. Le 6, c'est la date limite réelle de tout.
+
+### Les trois pièges de cette fin de session
+
+1. **Le TP5 remis le 11 décembre.** Sur le papier il est dû le 11 ; en réalité il doit
+   partir **le 6 au soir**. Le 11 est déjà pris par deux évaluations à 75 %, et chez
+   Lacasse un travail en retard vaut zéro.
+2. **L'entrevue de philo préparée par écrit.** 40 % qui se jouent à l'oral, 20 minutes,
+   deux questions tirées au hasard sur quatre. Une réponse relue n'est pas une réponse
+   répétée. **Debout, chronométré, à voix haute** — une par jour à partir de samedi.
+3. **Les lectures en retard qui portent la dissertation.** *Marie-Claire* p. 97-145 traîne
+   depuis le 24 novembre et la dissertation terminale (30 %) porte dessus. Le texte de
+   Phillips porte **à la fois** le test de vendredi et l'entrevue finale. Ce ne sont pas
+   des lectures d'appoint.
+
+---
+
 ## 1. Où tu en es
 
 Au 18 septembre (semaine 4 sur 15), **4 % de ta session est joué**. Rien n'est perdu,

@@ -92,6 +92,15 @@ def blocs_du_jour(data, jour):
     return [b for b in data["blocs_travail"] if b["jour"] == jour.isoweekday()]
 
 
+def programme_du_jour(data, jour):
+    """Les lignes ecrites a la main pour cette date dans plan_final.
+
+    Quand elles existent, elles remplacent les chantiers deduits : un plan
+    pense a l'avance bat toujours un tri automatique le jour meme.
+    """
+    return data.get("plan_final", {}).get(jour.isoformat(), [])
+
+
 def taches_du_jour(data, jour, actifs):
     """Construit la liste de tâches : admin urgent, lectures qui arrivent, puis
     les chantiers qui correspondent aux blocs de travail de la journée."""
@@ -114,6 +123,12 @@ def taches_du_jour(data, jour, actifs):
         reste = (d(l["pour"]) - jour).days
         if 0 <= reste <= 6:
             taches.append(("LECTURE", "%s  (pour le %s)" % (l["quoi"], court(d(l["pour"])))))
+
+    prog = programme_du_jour(data, jour)
+    if prog:
+        for ligne in prog:
+            taches.append(("SPRINT", ligne))
+        return taches[:8]
 
     focus = set()
     for b in blocs_du_jour(data, jour):
@@ -269,6 +284,23 @@ def image(data, jour, sortie):
             txt = txt[:-2]
         return txt
 
+    def replie(txt, font, largeur, lignes=2):
+        """Coupe le texte sur les espaces, sur au plus `lignes` lignes.
+        Une tache tronquee ne se lit pas : mieux vaut deux lignes."""
+        mots, out, cur = txt.split(), [], ""
+        for m in mots:
+            essai = (cur + " " + m).strip()
+            if dr.textlength(essai, font=font) <= largeur or not cur:
+                cur = essai
+            else:
+                out.append(cur)
+                cur = m
+                if len(out) == lignes - 1:
+                    break
+        reste = " ".join(mots[sum(len(l.split()) for l in out):]) if out else cur
+        out.append(tronque(reste, font, largeur))
+        return out[:lignes]
+
     sem = semaine_de(data, jour)
     actifs = chantiers(data, jour)
 
@@ -323,11 +355,14 @@ def image(data, jour, sortie):
     # à faire
     y = section("À FAIRE AUJOURD'HUI", y)
     for tag, t in taches_du_jour(data, jour, actifs):
-        couleur = RED if tag in ("RETARD", "REMISE") else (ORANGE if tag in ("FINIR", "TEST BLANC", "ADMIN") else GREY)
+        couleur = RED if tag in ("RETARD", "REMISE") else (ORANGE if tag in ("FINIR", "TEST BLANC", "ADMIN", "SPRINT") else GREY)
         dr.rounded_rectangle([44, y + 2, 66, y + 24], radius=5, outline=GREY, width=2)
         dr.rounded_rectangle([80, y, 80 + 110, y + 26], radius=6, fill=couleur)
         dr.text((88, y + 4), tronque(tag, f(14, True), 96), font=f(14, True), fill=WHITE)
-        dr.text((202, y + 1), tronque(t, f(19), W - 250), font=f(19), fill=DARK)
+        for i, ligne in enumerate(replie(t, f(18), W - 244)):
+            dr.text((202, y + 1 + i * 23), ligne, font=f(18), fill=DARK)
+            if i:
+                y += 23
         y += 38
 
     # échéances
@@ -337,10 +372,10 @@ def image(data, jour, sortie):
         co = data["cours"][e["cours"]]
         pastille = RED if e["reste"] <= 4 else (ORANGE if e["reste"] <= 12 else "#3b82f6")
         dr.ellipse([44, y + 6, 60, y + 22], fill=pastille)
-        dr.text((76, y), tronque(e["titre"], f(19, True), 372), font=f(19, True), fill=DARK)
-        dr.text((456, y + 1), tronque(co.get("court", co["nom"]), f(17), 150), font=f(17), fill=GREY)
-        dr.text((614, y), ("%d %%" % e["poids"]) if e["poids"] else "—", font=f(19, True), fill=pastille)
-        dr.text((684, y + 1), "%s · %s" % (court(d(e["date"])), jx(e["reste"])), font=f(17), fill=GREY)
+        dr.text((76, y + 1), tronque(e["titre"], f(18, True), 404), font=f(18, True), fill=DARK)
+        dr.text((488, y + 2), tronque(co.get("court", co["nom"]), f(16), 122), font=f(16), fill=GREY)
+        dr.text((618, y + 1), ("%d %%" % e["poids"]) if e["poids"] else "—", font=f(18, True), fill=pastille)
+        dr.text((686, y + 2), "%s · %s" % (court(d(e["date"])), jx(e["reste"])), font=f(16), fill=GREY)
         y += 36
 
     # blocs de travail
