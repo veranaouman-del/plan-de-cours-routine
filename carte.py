@@ -92,6 +92,23 @@ def blocs_du_jour(data, jour):
     return [b for b in data["blocs_travail"] if b["jour"] == jour.isoweekday()]
 
 
+def priorite(data, jour, actifs):
+    """Ce qui passe avant tout le reste aujourd'hui.
+
+    Une tache admin urgente et depassee prime sur n'importe quel examen :
+    un examen se prepare encore demain, un lien qu'on n'obtient pas ferme
+    une porte pour de bon.
+    """
+    retards = [t for t in data["taches_admin"]
+               if t["pour"] != "recurrent" and t.get("urgent") and d(t["pour"]) < jour]
+    if retards:
+        retards.sort(key=lambda t: d(t["pour"]))
+        return ("bloquant", retards[0])
+    if actifs:
+        return ("chantier", actifs[0])
+    return (None, None)
+
+
 def programme_du_jour(data, jour):
     """Les lignes ecrites a la main pour cette date dans plan_final.
 
@@ -204,11 +221,16 @@ def texte(data, jour):
         L.append("• Aucun cours")
     L.append("")
 
-    if actifs:
-        p = actifs[0]
+    genre, p = priorite(data, jour, actifs)
+    if genre:
         L.append("PRIORITÉ DU JOUR")
-        L.append("• %s — %s (%d %%), %s" % (data["cours"][p["cours"]]["nom"], p["titre"],
-                                            p["poids"], jx(p["reste"])))
+        if genre == "bloquant":
+            L.append("• %s" % p["quoi"])
+            if p.get("note"):
+                L.append("  %s" % p["note"])
+        else:
+            L.append("• %s — %s (%d %%), %s" % (data["cours"][p["cours"]]["nom"], p["titre"],
+                                                p["poids"], jx(p["reste"])))
         L.append("")
 
     L.append("À FAIRE AUJOURD'HUI")
@@ -341,8 +363,20 @@ def image(data, jour, sortie):
 
     # priorité
     y += 10
-    if actifs:
-        p = actifs[0]
+    genre, p = priorite(data, jour, actifs)
+    if genre == "bloquant":
+        lignes = replie(p["quoi"], f(21, True), W - 132, lignes=2)
+        haut = 60 + 27 * len(lignes) + (24 if p.get("note") else 0)
+        dr.rounded_rectangle([40, y, W - 40, y + haut], radius=12, fill=RED)
+        dr.text((66, y + 14), "PRIORITÉ DU JOUR — BLOQUANT", font=f(18, True), fill="#ffd9dc")
+        yy = y + 44
+        for ligne in lignes:
+            dr.text((66, yy), ligne, font=f(21, True), fill=WHITE)
+            yy += 27
+        if p.get("note"):
+            dr.text((66, yy), tronque(p["note"], f(16), W - 132), font=f(16), fill="#ffd9dc")
+        y += haut + 26
+    elif genre:
         dr.rounded_rectangle([40, y, W - 40, y + 102], radius=12, fill=ORANGE)
         dr.text((66, y + 14), "PRIORITÉ DU JOUR", font=f(18, True), fill="#7c3d07")
         libelle = "%s — %s" % (p["titre"], jx(p["reste"]))

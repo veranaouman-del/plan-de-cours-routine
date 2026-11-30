@@ -101,7 +101,7 @@
   ],
 
   "taches_admin": [
-    {"quoi": "Éthique : obtenir le lien Bookings AU SECRÉTARIAT, 12 h 30 — le MIO est sans réponse depuis 9 jours", "pour": "2026-11-20", "urgent": true, "note": "EN RETARD. Plus grosse note de la session (40 %). Prochaine fenêtre en personne : vendredi 11 h 35."},
+    {"quoi": "Éthique : obtenir le lien Bookings AU SECRÉTARIAT, 12 h 30 — le MIO est sans réponse depuis 9 jours", "pour": "2026-11-20", "urgent": true, "note": "EN RETARD — 40 %, la plus grosse note. Sinon : vendredi 11 h 35."},
     {"quoi": "Anglais : sur LÉA, l'oral final (30 %) a-t-il eu lieu le 26, ou tombe-t-il jeudi 3 ?", "pour": "2026-11-30", "urgent": true, "note": "18 jours sans réponse au MIO. Seule inconnue qui peut encore déplacer un bloc entier."},
     {"quoi": "LÉA : vérifier les 12 évaluations passées non confirmées (131 % de points)", "pour": "2026-11-30", "urgent": true, "note": "Dont TP4 MVVM 10 % et remise TP4 EF Core, sans trace de dépôt."},
     {"quoi": "COOPSCO 12 h 30 – 13 h 30 : Marie-Claire (doc. 808) + carton #723, photo du reçu", "pour": "2026-11-30", "urgent": false},
