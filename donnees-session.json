@@ -45,7 +45,7 @@
   ],
   "_blocs": "Vendredi soir et samedi apres-midi/dimanche matin sont volontairement vides. Ne pas les remplir : c'est ce qui rend le reste tenable.",
 
-  "_sprint": "Du 1er au 15 decembre la semaine type ne tient plus : 179 % de ponderation tombent en 8 jours. Ces blocs dates remplacent les blocs hebdomadaires pour ces jours-la. Regle d'or : rien de neuf ne s'apprend apres le 6 decembre.",
+  "_sprint": "Du 1er au 15 decembre la semaine type ne tient plus : 189 % de ponderation restent a jouer, dont 174 % du 8 au 11 decembre. Ces blocs dates remplacent les blocs hebdomadaires pour ces jours-la. Regle d'or : rien de neuf ne s'apprend apres le 6 decembre.",
   "blocs_speciaux": {
     "2026-12-01": [
       {"debut": "13:30", "fin": "14:30", "titre": "Finir Marie-Claire p. 146-197 (lecture due aujourd'hui)", "focus": ["litt"]},
@@ -63,7 +63,7 @@
       {"debut": "15:00", "fin": "15:30", "titre": "Littérature — choisir l'angle de la dissertation terminale", "focus": ["litt"]}
     ],
     "2026-12-04": [
-      {"debut": "11:45", "fin": "12:45", "titre": "Philo — entrevue : réponse 1 dite À VOIX HAUTE et chronométrée", "focus": ["philo"]},
+      {"debut": "11:35", "fin": "12:45", "titre": "DERNIÈRE FENÊTRE EN PERSONNE pour le lien Bookings, puis réponse 1 à voix haute", "focus": ["philo"]},
       {"debut": "16:30", "fin": "17:00", "titre": "TP5 : vérifier la remise, puis STOP. Vendredi soir reste vide.", "focus": ["web"]}
     ],
     "2026-12-05": [
@@ -99,10 +99,10 @@
     ]
   },
   "consignes": {
-    "2026-12-01": "Réserve l'entrevue de philo sur Bookings AUJOURD'HUI : 40 % de la note en dépend, et l'inscription est en retard.",
-    "2026-12-02": "Le TP5 se finit cette semaine, pas le 11 : le 10 décembre est déjà doublement chargé.",
-    "2026-12-03": "Un essai blanc chronométré vaut dix relectures. Conditions réelles, montre en main.",
-    "2026-12-04": "Test de philo ce matin. Dès qu'il est fini, tu bascules sur l'entrevue : elle pèse 8 fois plus.",
+    "2026-12-01": "Le lien Bookings de l'entrevue (40 %) n'est toujours pas arrivé — 10e jour. Si le passage au secrétariat d'hier n'a rien donné, la prochaine fenêtre en personne est vendredi 11 h 35. Et ouvre LÉA aujourd'hui : l'oral d'anglais (30 %) est peut-être jeudi.",
+    "2026-12-02": "Le TP5 se finit cette semaine, pas le 11 : le 10 décembre est déjà doublement chargé. Vérifie d'abord que le TP4 EF Core est bien déposé — le TP5 s'appuie dessus.",
+    "2026-12-03": "Si l'oral final d'anglais (30 %) tombe aujourd'hui, c'est LUI la journée : à voix haute, enregistré. Sinon, essai blanc chronométré.",
+    "2026-12-04": "Test de philo ce matin. À 11 h 35, en sortant : DEMANDER LE LIEN BOOKINGS EN PERSONNE. C'est la dernière fenêtre avant l'entrevue à 40 %.",
     "2026-12-05": "Premier des deux grands jours. La dissertation du 8 se gagne ici, pas lundi soir.",
     "2026-12-06": "DERNIER JOUR POUR APPRENDRE DU NEUF. À partir de demain, tu ne fais plus que repasser.",
     "2026-12-07": "Un seul sujet ce soir : le français. Dissertation demain matin. Couche-toi à 22 h 30.",
@@ -172,12 +172,13 @@
   ],
 
   "taches_admin": [
-    {"quoi": "Éthique : RÉSERVER le créneau de l'entrevue finale sur Microsoft Bookings — 40 % de la note", "pour": "2026-11-20", "urgent": true, "note": "En retard. C'est la plus grosse note de la session et elle se joue sur rendez-vous : sans créneau, pas d'entrevue."},
-    {"quoi": "Anglais : carton #723 + photo du reçu, si ce n'est toujours pas fait", "pour": "2026-09-18", "urgent": true, "note": "Traîne depuis la semaine 3. À régler avant la fin de la session, pas après."},
-    {"quoi": "Vérifier sur LÉA/Omnivox les salles et heures exactes des 5 finaux du 8 au 11 décembre", "pour": "2026-12-03", "urgent": false},
+    {"quoi": "Éthique : OBTENIR LE LIEN BOOKINGS de l'entrevue (40 %) — 10e jour sans réponse", "pour": "2026-11-20", "urgent": true, "note": "Le MIO a été envoyé puis relancé, sans réponse. Une visite au secrétariat était prévue le 30 novembre à 12 h 30. Si elle n'a rien donné, la prochaine fenêtre EN PERSONNE est vendredi 4 décembre à 11 h 35, à la sortie du test de philo — soit à 7 jours de l'entrevue."},
+    {"quoi": "Anglais : sur LÉA, l'oral final (30 %) a-t-il eu lieu le 26 nov., ou tombe-t-il jeudi 3 ?", "pour": "2026-12-01", "urgent": true, "note": "19 jours sans réponse par MIO. LÉA tranche en dix secondes. Si le groupe est le B, 30 % tombent jeudi et tout le bloc du jeudi change."},
+    {"quoi": "LÉA : vérifier les 12 évaluations passées non confirmées — 131 % de points au statut incertain", "pour": "2026-12-02", "urgent": false, "note": "Dont le TP4 MVVM (10 %) et la remise TP4 EF Core, sur laquelle le TP5 s'appuie."},
+    {"quoi": "Éthique : récupérer les 4 questions annoncées de l'entrevue", "pour": "2026-12-02", "urgent": false, "note": "Sans elles, il n'y a rien à répéter à voix haute cette semaine."},
+    {"quoi": "Vérifier sur LÉA les salles et heures exactes des 5 finaux du 8 au 11 décembre", "pour": "2026-12-04", "urgent": false},
     {"quoi": "Français : confirmer l'œuvre et le type de sujet de la dissertation terminale du 8 décembre", "pour": "2026-12-02", "urgent": false},
-    {"quoi": "Éthique : récupérer les 4 questions de l'entrevue si elles ne sont pas encore annoncées", "pour": "2026-12-02", "urgent": false},
-    {"quoi": "Anglais : confirmer le format du Final Reading & Writing du 10 décembre", "pour": "2026-12-04", "urgent": false},
+    {"quoi": "Anglais : carton #723 + photo du reçu, si ce n'est toujours pas fait", "pour": "2026-09-18", "urgent": false, "note": "Traîne depuis la semaine 3."},
     {"quoi": "Acheter / emprunter Oscar et la dame rose pour les cercles du 15 décembre", "pour": "2026-12-07", "urgent": false},
     {"quoi": "Anglais : vérifier les Communiqués MIO/LÉA chaque mercredi soir", "pour": "recurrent", "urgent": false}
   ]

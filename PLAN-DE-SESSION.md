@@ -375,7 +375,7 @@ en tiendra compte toute seule.
 
 ### Ce qui reste à jouer
 
-**179 % de pondération en huit jours**, dont **140 % entre le 8 et le 11 décembre.**
+**189 % de pondération encore à jouer**, dont **174 % entre le 8 et le 11 décembre.**
 
 | Date | Évaluation | Cours | Poids |
 |---|---|---|---|
