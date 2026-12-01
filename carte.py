@@ -82,6 +82,19 @@ def chantiers(data, jour):
     return sorted(actifs, key=lambda e: -e["score"])
 
 
+def priorite(data, jour, actifs):
+    """La priorite affichee. Quand la journee a des blocs cibles (sprint final),
+    elle doit designer ce que ces blocs travaillent vraiment, pas la note la plus
+    lourde du mois : sinon la carte dit "examen du 11" un jour consacre au test du 4."""
+    if not actifs:
+        return None
+    focus = set()
+    for b in blocs_du_jour(data, jour):
+        focus.update(b.get("focus", []))
+    cibles = [e for e in actifs if e["cours"] in focus]
+    return cibles[0] if cibles else actifs[0]
+
+
 def cours_du_jour(data, jour):
     if jour.isoweekday() > 5 or en_semaine_etudes(data, jour):
         return []
@@ -89,7 +102,18 @@ def cours_du_jour(data, jour):
 
 
 def blocs_du_jour(data, jour):
+    """Les blocs datés du sprint final priment sur la semaine type.
+    Une liste vide et explicite dans blocs_speciaux = journée volontairement libre."""
+    speciaux = data.get("blocs_speciaux", {})
+    cle = jour.isoformat()
+    if cle in speciaux:
+        return speciaux[cle]
     return [b for b in data["blocs_travail"] if b["jour"] == jour.isoweekday()]
+
+
+def consigne_du_jour(data, jour):
+    """La phrase unique de la journée : la seule chose à retenir si on ne lit rien d'autre."""
+    return data.get("consignes", {}).get(jour.isoformat())
 
 
 def taches_du_jour(data, jour, actifs):
@@ -99,7 +123,7 @@ def taches_du_jour(data, jour, actifs):
 
     # Les retards remontent en haut, mais jamais plus de deux : sinon ils mangent
     # la journée. Une fois la tâche réglée, la retirer de donnees-session.json.
-    retards = []
+    retards, admin = [], []
     for t in data["taches_admin"]:
         if t["pour"] == "recurrent":
             continue
@@ -107,8 +131,10 @@ def taches_du_jour(data, jour, actifs):
         if echeance < jour and t.get("urgent"):
             retards.append(("RETARD", t["quoi"]))
         elif 0 <= (echeance - jour).days <= 3:
-            taches.append(("ADMIN", t["quoi"]))
-    taches = retards[:2] + taches
+            admin.append(("ADMIN", t["quoi"]))
+    # Deux retards et deux rappels admin au maximum : au-dela, l'intendance
+    # mange la journee et le vrai travail disparait du bas de la liste.
+    taches = retards[:2] + admin[:2] + taches
 
     for l in data["lectures"]:
         reste = (d(l["pour"]) - jour).days
@@ -190,10 +216,16 @@ def texte(data, jour):
     L.append("")
 
     if actifs:
-        p = actifs[0]
+        p = priorite(data, jour, actifs)
         L.append("PRIORITÉ DU JOUR")
         L.append("• %s — %s (%d %%), %s" % (data["cours"][p["cours"]]["nom"], p["titre"],
                                             p["poids"], jx(p["reste"])))
+        L.append("")
+
+    cons = consigne_du_jour(data, jour)
+    if cons:
+        L.append("LA PHRASE DU JOUR")
+        L.append("• %s" % cons)
         L.append("")
 
     L.append("À FAIRE AUJOURD'HUI")
@@ -310,7 +342,7 @@ def image(data, jour, sortie):
     # priorité
     y += 10
     if actifs:
-        p = actifs[0]
+        p = priorite(data, jour, actifs)
         dr.rounded_rectangle([40, y, W - 40, y + 102], radius=12, fill=ORANGE)
         dr.text((66, y + 14), "PRIORITÉ DU JOUR", font=f(18, True), fill="#7c3d07")
         libelle = "%s — %s" % (p["titre"], jx(p["reste"]))
@@ -320,14 +352,36 @@ def image(data, jour, sortie):
             dr.text((W - 146, y + 34), "%d %%" % p["poids"], font=f(36, True), fill="#1f2937")
         y += 128
 
+    # la phrase du jour
+    cons = consigne_du_jour(data, jour)
+    if cons:
+        lignes, mot_courant = [], ""
+        for mot in cons.split():
+            essai = (mot_courant + " " + mot).strip()
+            if dr.textlength(essai, font=f(18)) > W - 150:
+                lignes.append(mot_courant)
+                mot_courant = mot
+            else:
+                mot_courant = essai
+        if mot_courant:
+            lignes.append(mot_courant)
+        h = 34 + 24 * len(lignes)
+        dr.rounded_rectangle([40, y, W - 40, y + h], radius=12, fill="#fef3c7", outline="#fcd34d", width=2)
+        dr.rectangle([40, y + 10, 46, y + h - 10], fill=RED)
+        yy = y + 16
+        for ligne in lignes:
+            dr.text((66, yy), ligne, font=f(18), fill="#78350f")
+            yy += 24
+        y += h + 20
+
     # à faire
     y = section("À FAIRE AUJOURD'HUI", y)
     for tag, t in taches_du_jour(data, jour, actifs):
         couleur = RED if tag in ("RETARD", "REMISE") else (ORANGE if tag in ("FINIR", "TEST BLANC", "ADMIN") else GREY)
         dr.rounded_rectangle([44, y + 2, 66, y + 24], radius=5, outline=GREY, width=2)
-        dr.rounded_rectangle([80, y, 80 + 110, y + 26], radius=6, fill=couleur)
-        dr.text((88, y + 4), tronque(tag, f(14, True), 96), font=f(14, True), fill=WHITE)
-        dr.text((202, y + 1), tronque(t, f(19), W - 250), font=f(19), fill=DARK)
+        dr.rounded_rectangle([80, y, 80 + 128, y + 26], radius=6, fill=couleur)
+        dr.text((88, y + 4), tronque(tag, f(14, True), 114), font=f(14, True), fill=WHITE)
+        dr.text((220, y + 2), tronque(t, f(17), W - 262), font=f(17), fill=DARK)
         y += 38
 
     # échéances
@@ -337,7 +391,7 @@ def image(data, jour, sortie):
         co = data["cours"][e["cours"]]
         pastille = RED if e["reste"] <= 4 else (ORANGE if e["reste"] <= 12 else "#3b82f6")
         dr.ellipse([44, y + 6, 60, y + 22], fill=pastille)
-        dr.text((76, y), tronque(e["titre"], f(19, True), 372), font=f(19, True), fill=DARK)
+        dr.text((76, y), tronque(e["titre"], f(18, True), 380), font=f(18, True), fill=DARK)
         dr.text((456, y + 1), tronque(co.get("court", co["nom"]), f(17), 150), font=f(17), fill=GREY)
         dr.text((614, y), ("%d %%" % e["poids"]) if e["poids"] else "—", font=f(19, True), fill=pastille)
         dr.text((684, y + 1), "%s · %s" % (court(d(e["date"])), jx(e["reste"])), font=f(17), fill=GREY)

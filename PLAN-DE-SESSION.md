@@ -366,3 +366,76 @@ compteurs J-x · et la part de ta note déjà jouée, cours par cours.
 Quand une échéance bouge, quand un travail est fait, quand une tâche administrative est
 réglée : **tu modifies `donnees-session.json`, et rien d'autre.** La carte du lendemain
 en tiendra compte toute seule.
+
+---
+
+## 11. Sprint final — du 1er au 15 décembre
+
+*Ajouté le 1er décembre. C'est la seule partie du plan qui compte encore.*
+
+### Ce qui reste à jouer
+
+**179 % de pondération en huit jours**, dont **140 % entre le 8 et le 11 décembre.**
+
+| Date | Évaluation | Cours | Poids |
+|---|---|---|---|
+| ven. 4 déc. | Test Nussbaum / Phillips | Éthique | 5 % |
+| **mar. 8 déc.** | **Dissertation complète (épreuve terminale)** | Littérature | **30 %** |
+| **mer. 9 déc.** | **Examen final** | Dév. logiciels | **35 %** |
+| **jeu. 10 déc.** | **Final Reading & Writing** | Anglais | **30 %** |
+| **ven. 11 déc.** | **Épreuve finale — entrevue 20 min** | Éthique | **40 %** |
+| **ven. 11 déc.** | **Examen final** + remise TP5 | Prog. Web | **39 %** |
+| mar. 15 déc. | Cercles de discussion | Littérature | 10 % |
+
+### Les trois décisions qui font tout
+
+**1. Le TP5 se finit le 2 décembre, pas le 11.** Il vaut 4 %, il est dû le même jour que
+l'examen final de Prog. Web *et* l'entrevue de philo. Le laisser traîner, c'est le payer au
+pire moment de la session. Il est planifié mercredi après-midi, et vérifié vendredi.
+
+**2. Rien de neuf ne s'apprend après le dimanche 6 décembre.** Du 7 au 11, chaque soirée
+est consacrée **à un seul examen : celui du lendemain.** C'est la règle qui rend la semaine
+tenable. Les 5 et 6 décembre sont les deux derniers vrais jours d'apprentissage — ils sont
+bloqués en journées complètes.
+
+**3. L'entrevue de philo (40 %) se prépare à voix haute.** C'est la plus grosse note de la
+session et c'est un oral de 20 minutes. Quatre passages sont prévus : le 4, le 5, le 6 et
+le 10 décembre. Une réponse lue dans sa tête n'est pas une réponse préparée.
+
+### La carte du jour pilote le reste
+
+Chaque journée du 1er au 15 décembre a maintenant ses **blocs datés** et sa **phrase du
+jour** dans `donnees-session.json`. Les blocs de la semaine type ne s'appliquent plus sur
+cette période : `carte.py` les remplace automatiquement.
+
+```bash
+python3 carte.py --texte 2026-12-08   # voir venir n'importe quelle journée du sprint
+```
+
+### Répartition du temps, et pourquoi
+
+L'Éthique et la Littérature sont les deux cours notés 4/5 en difficulté, et ce sont aussi
+les deux qui pèsent le plus lourd d'ici la fin (45 % et 40 %). Ils reçoivent donc la part
+la plus large : les deux journées complètes du week-end, plus les retours du mardi.
+Dév. logiciels et Prog. Web sont tes matières fortes : elles reçoivent moins d'heures, mais
+en blocs longs et d'un seul tenant, parce que le code se révise mal en tranches de 45 minutes.
+
+### Les filets de sécurité
+
+- **Dimanche 6 décembre, 15 h 30 – 17 h** : le dernier bloc de rattrapage avant les finaux.
+  S'il reste quelque chose en souffrance, c'est là que ça se règle — pas pendant la semaine 15.
+- **Samedi 12 et dimanche 13 décembre** : volontairement presque vides. Après quatre finaux
+  en quatre jours, c'est du repos, pas du temps disponible.
+- **Si tu décroches sur un cours** : le triage ne change pas. L'entrevue à 40 % passe avant
+  l'examen à 35 %, qui passe avant le TP à 4 %. Et un MIO envoyé **avant** une échéance vaut
+  toujours mieux qu'une explication après.
+
+### À régler tout de suite
+
+| Urgence | Quoi |
+|---|---|
+| 🔴 **En retard, bloquant** | **Réserver le créneau de l'entrevue de philo sur Microsoft Bookings.** 40 % de la note se joue sur rendez-vous : sans créneau, pas d'entrevue. |
+| 🔴 En retard | Carton #723 d'anglais + photo du reçu, s'il traîne toujours depuis la semaine 3. |
+| 🟠 Cette semaine | Salles et heures exactes des cinq finaux, sur LÉA / Omnivox. |
+| 🟠 Cette semaine | L'œuvre et le type de sujet de la dissertation terminale du 8 décembre. |
+| 🟠 Cette semaine | Les quatre questions de l'entrevue d'éthique, si elles ne sont pas encore annoncées. |
