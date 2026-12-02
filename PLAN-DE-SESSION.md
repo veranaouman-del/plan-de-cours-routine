@@ -9,7 +9,74 @@ Semaine d'études et d'encadrement : **12 au 16 octobre**
 
 ---
 
+## 0. La dernière ligne droite — du 2 au 15 décembre
+
+**État au 2 décembre, semaine 14 sur 15.** Il reste **189 points de pourcentage en jeu**,
+répartis sur huit évaluations en treize jours. Ce qui est joué ne bouge plus ; tout ce qui
+suit se décide maintenant.
+
+| Cours | Joué | Reste | Ce qui reste exactement |
+|---|---|---|---|
+| Dév. logiciels | 65 % | **35 %** | Examen final — mer. 9 |
+| Prog. Web I | 61 % | **39 %** | Examen final 35 % + TP5 4 % — ven. 11 |
+| Littérature | 60 % | **40 %** | Dissertation 30 % mar. 8 · Cercles 10 % mar. 15 |
+| Anglais | 70 % | **30 %** | Final Reading & Writing — jeu. 10 |
+| Éthique | 55 % | **45 %** | Test 5 % ven. 4 · **Entrevue 40 % ven. 11** |
+
+### Le vrai problème, c'est le vendredi 11 décembre
+
+Ce jour-là porte **79 points** à lui seul : l'entrevue de philo (40 %), l'examen final de
+Prog. Web (35 %) et la remise du TP5 (4 %). Et il arrive au bout de trois jours d'examens
+consécutifs. **Rien de ce qui se joue le 11 ne pourra se préparer le 10.** Tout doit être
+prêt avant le lundi 7.
+
+### ⚠ Deux choses à régler aujourd'hui
+
+1. **L'inscription à l'entrevue de philo sur Microsoft Bookings.** L'échéance était le
+   20 novembre : elle est dépassée de douze jours, et c'est la porte d'entrée de la plus
+   grosse note de ta session. Si des plages sont encore ouvertes, prends **la plus tardive
+   possible** — chaque jour gagné est un jour de préparation. Si tout est fermé, un MIO à
+   Cyndelle Gagnon aujourd'hui, pas demain.
+2. **Finir le TP5 de Prog. Web cette semaine.** Il ne vaut que 4 %, mais rendu en retard il
+   vaut zéro, et le 11 décembre tu auras déjà une entrevue et un examen final. Un TP à 4 %
+   n'a rien à faire dans cette journée-là.
+
+### Jour par jour
+
+| Jour | Le matin | Le bloc | Ce qu'on vise |
+|---|---|---|---|
+| **mer. 2** | Dév. log 8 h – 10 h 40 | 11 h 15 – 16 h | Bookings (10 min) · **finir le TP5** · 1re passe de fiches Dév. log |
+| **jeu. 3** | Anglais 8 h 55 – 11 h 35 | 12 h 30 – 15 h 30 | Anglais : une rédaction chronométrée + fiches grammaire et vocabulaire |
+| **ven. 4** | Philo — **test Nussbaum/Phillips, 5 %** | 11 h 45 – 12 h 45 | À chaud : noter les questions d'entrevue. C'est la même matière. |
+| **sam. 5** | — | 9 h – 12 h | Littérature : banque de citations de *Marie-Claire* + squelette d'intro et de conclusion |
+| **dim. 6** | — | 16 h – 18 h | **Entrevue de philo à voix haute, chronométrée.** Première répétition complète. |
+| **lun. 7** | Dév. log + Prog. Web — 4 h 25 de cours | 16 h 30 – 18 h | Dernière passe Prog. Web. Le TP5 est déjà rendu. |
+| **mar. 8** | 🔴 **Dissertation de français — 30 %** | 13 h 30 – 16 h 30 | Bascule immédiate sur Dév. log : dernière passe |
+| **mer. 9** | 🔴 **Final Dév. logiciels — 35 %** | 11 h 15 – 16 h | Bascule sur l'anglais |
+| **jeu. 10** | 🔴 **Final anglais R&W — 30 %** | 12 h 30 – 15 h 30 | **La répétition du lendemain** : entrevue à voix haute + survol Prog. Web |
+| **ven. 11** | 🔴 **Entrevue philo 40 %** + **final Prog. Web 35 %** | — | Rien à préparer. Tout était prêt dimanche. |
+| 12 – 14 | — | — | *Oscar et la dame rose* + les deux scènes de *La vie est belle* |
+| **mar. 15** | **Cercles de discussion — 10 %** | — | — |
+
+### La règle des trois derniers jours
+
+À partir du mardi 8, **le bloc de l'après-midi appartient à l'examen du lendemain, jamais à
+celui du matin.** L'examen du matin est fini, il ne rapportera plus un seul point. C'est la
+seule discipline qui compte vraiment cette semaine-là.
+
+### Si tu prends du retard quand même
+
+Ordre de sacrifice, du moins coûteux au plus coûteux : le TP5 (4 %) une fois rendu, puis les
+cercles du 15 décembre (10 %, et il reste tout le week-end pour les préparer), puis l'anglais
+(30 %, mais c'est ton cours le plus avancé, 70 % déjà joué). **On ne sacrifie jamais
+l'entrevue de philo ni la dissertation de français** : 70 points à eux deux, et ce sont tes
+deux cours les plus difficiles.
+
+---
+
 ## 1. Où tu en es
+
+> ⚠ Cette section date du 18 septembre. Pour l'état à jour, voir la section 0 ci-dessus.
 
 Au 18 septembre (semaine 4 sur 15), **4 % de ta session est joué**. Rien n'est perdu,
 rien n'est gagné : tout se décide entre maintenant et le 11 décembre.

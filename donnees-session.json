@@ -75,7 +75,7 @@
     {"cours": "anglais", "titre": "Midterm Reading & Writing",            "date": "2026-10-01", "poids": 20, "type": "examen", "fait": false, "prep_jours": 12},
     {"cours": "anglais", "titre": "Midterm Speaking & Listening",         "date": "2026-10-08", "poids": 15, "type": "oral",   "fait": false, "prep_jours": 12, "a_confirmer": "La case semaine 7 dit aussi 'Thursday group: READING WEEK'. Confirmer la date par MIO."},
     {"cours": "anglais", "titre": "Odyssey reflection journal",           "date": "2026-11-19", "poids": 5,  "type": "remise", "fait": false, "prep_jours": 60},
-    {"cours": "anglais", "titre": "Final Speaking & Listening",           "date": "2026-11-26", "poids": 30, "type": "oral",   "fait": false, "prep_jours": 21, "a_confirmer": "Semaine 13 ou 14 selon le groupe (A ou B). Confirmer."},
+    {"cours": "anglais", "titre": "Final Speaking & Listening",           "date": "2026-11-26", "poids": 30, "type": "oral",   "fait": false, "prep_jours": 21, "a_confirmer": "NON TRANCHE au 2 dec. Groupe A = 26 nov. (passe), groupe B = 3 dec. (demain). MIO sans reponse depuis 19 jours. LEA tranche en dix secondes."},
     {"cours": "anglais", "titre": "Final Reading & Writing",              "date": "2026-12-10", "poids": 30, "type": "examen", "fait": false, "prep_jours": 21},
 
     {"cours": "philo",   "titre": "Test utilitarisme + déontologisme",    "date": "2026-09-25", "poids": 10, "type": "test",   "fait": false, "prep_jours": 10},
@@ -101,11 +101,16 @@
   ],
 
   "taches_admin": [
-    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": true, "note": "En retard depuis la semaine 3."},
-    {"quoi": "Anglais : confirmer par MIO la date du midterm oral (8 oct ?)",   "pour": "2026-09-24", "urgent": true},
-    {"quoi": "Français : demander à Julie Chamberland pourquoi le mardi 6 octobre saute au calendrier", "pour": "2026-09-29", "urgent": false},
-    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon (le PDF reçu est une version Hiver 2026)", "pour": "2026-09-25", "urgent": true},
-    {"quoi": "Éthique : s'inscrire sur Microsoft Bookings pour l'entrevue finale (40 %)", "pour": "2026-11-20", "urgent": false},
+    {"quoi": "LÉA : l'oral final d'anglais (30 %) a-t-il eu lieu le 26 nov., ou tombe-t-il le 3 déc. ?", "pour": "2026-12-01", "urgent": true, "note": "MIO parti depuis 19 jours, sans réponse. Si mon groupe est le B, l'examen est DEMAIN et 30 % restent à préparer à voix haute. LÉA tranche en dix secondes."},
+    {"quoi": "Éthique : obtenir le lien Bookings, puis réserver l'entrevue (40 %)", "pour": "2026-11-20", "urgent": true, "note": "11e jour sans lien. Dernière fenêtre en personne : vendredi 4 déc. à 11 h 35, à la sortie du test. Demander les 4 questions annoncées dans le même échange."},
+    {"quoi": "LÉA : confirmer les 12 évaluations passées au statut incertain (131 % de points)", "pour": "2026-12-02", "urgent": false, "note": "Les deux plus chères : TP4 MVVM (10 %) et la remise TP4 EF Core, dont le TP5 dépend."},
+    {"quoi": "LÉA : relever l'heure et le local exacts des quatre examens finaux", "pour": "2026-12-04", "urgent": false},
+    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": false, "note": "Ouverte depuis la semaine 3."},
     {"quoi": "Anglais : vérifier les Communiqués MIO/LÉA chaque mercredi soir", "pour": "recurrent", "urgent": false}
+  ],
+  "_taches_admin_classees": [
+    {"quoi": "Anglais : confirmer par MIO la date du midterm oral (8 oct ?)", "classee": "2026-12-02", "pourquoi": "Sans objet, l'examen est passé."},
+    {"quoi": "Français : demander pourquoi le mardi 6 octobre saute au calendrier", "classee": "2026-12-02", "pourquoi": "Sans objet, la date est passée."},
+    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon", "classee": "2026-12-02", "pourquoi": "Trop tard pour que ça change quelque chose. Le seul enjeu qui reste sur ce cours est l'inscription à l'entrevue."}
   ]
 }
