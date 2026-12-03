@@ -115,6 +115,11 @@ def taches_du_jour(data, jour, actifs):
         if 0 <= reste <= 6:
             taches.append(("LECTURE", "%s  (pour le %s)" % (l["quoi"], court(d(l["pour"])))))
 
+    # En fin de session, les lignes admin et les lectures sont assez nombreuses pour
+    # occuper la carte entiere et pousser les examens hors du cadre. Elles gardent
+    # trois places au maximum : les quatre suivantes appartiennent aux evaluations.
+    taches = taches[:3]
+
     focus = set()
     for b in blocs_du_jour(data, jour):
         focus.update(b["focus"])
@@ -130,7 +135,7 @@ def taches_du_jour(data, jour, actifs):
         co = data["cours"][e["cours"]]
         taches.append((etape(e), "%s — %s" % (co.get("court", co["nom"]), e["titre"])))
 
-    return taches[:7]
+    return taches
 
 
 def etape(e):

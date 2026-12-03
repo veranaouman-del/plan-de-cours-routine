@@ -9,11 +9,18 @@ Semaine d'études et d'encadrement : **12 au 16 octobre**
 
 ---
 
-## 0. La dernière ligne droite — du 2 au 15 décembre
+## 0. La dernière ligne droite — du 3 au 15 décembre
 
-**État au 2 décembre, semaine 14 sur 15.** Il reste **189 points de pourcentage en jeu**,
-répartis sur huit évaluations en treize jours. Ce qui est joué ne bouge plus ; tout ce qui
+**État au 3 décembre, semaine 14 sur 15.** Il reste **189 points de pourcentage en jeu**,
+répartis sur huit évaluations en douze jours. Ce qui est joué ne bouge plus ; tout ce qui
 suit se décide maintenant.
+
+> ⚠ **Ce matin, l'oral final d'anglais (30 %) tombe peut-être à 8 h 55 en A311.** La
+> question « groupe A le 26 novembre, ou groupe B le 3 décembre ? » est partie par MIO il
+> y a vingt jours et n'a jamais eu de réponse. Elle ne se tranchera plus avant d'entrer
+> dans le local. La seule stratégie qui ne perd rien : **trente minutes à voix haute avant
+> le cours**, et on se présente prêt à parler. Si c'était le 26, ces trente minutes
+> servent au final écrit du 10. Si c'est aujourd'hui, elles valent 30 %.
 
 | Cours | Joué | Reste | Ce qui reste exactement |
 |---|---|---|---|
@@ -30,26 +37,28 @@ Prog. Web (35 %) et la remise du TP5 (4 %). Et il arrive au bout de trois jours 
 consécutifs. **Rien de ce qui se joue le 11 ne pourra se préparer le 10.** Tout doit être
 prêt avant le lundi 7.
 
-### ⚠ Deux choses à régler aujourd'hui
+### ⚠ Trois choses à régler aujourd'hui
 
-1. **L'inscription à l'entrevue de philo sur Microsoft Bookings.** L'échéance était le
-   20 novembre : elle est dépassée de douze jours, et c'est la porte d'entrée de la plus
-   grosse note de ta session. Si des plages sont encore ouvertes, prends **la plus tardive
-   possible** — chaque jour gagné est un jour de préparation. Si tout est fermé, un MIO à
-   Cyndelle Gagnon aujourd'hui, pas demain.
-2. **Finir le TP5 de Prog. Web cette semaine.** Il ne vaut que 4 %, mais rendu en retard il
-   vaut zéro, et le 11 décembre tu auras déjà une entrevue et un examen final. Un TP à 4 %
-   n'a rien à faire dans cette journée-là.
+1. **Trente minutes d'anglais à voix haute, avant 8 h 55.** Voir l'encadré ci-dessus.
+   C'est la seule chose de la journée qui ne peut pas être reportée d'une heure.
+2. **L'inscription à l'entrevue de philo sur Microsoft Bookings.** L'échéance était le
+   20 novembre : elle est dépassée de treize jours, et c'est la porte d'entrée de la plus
+   grosse note de ta session. **Demain 11 h 35, à la sortie du test de philo, est la
+   dernière fenêtre en personne avant l'entrevue du 11.** Prépare la phrase maintenant, et
+   demande le lien **et** les quatre questions annoncées dans le même échange.
+3. **Une seule ouverture de LÉA.** Elle règle d'un coup les douze évaluations passées au
+   statut incertain (131 % de points), l'heure et le local des quatre finaux, et la
+   question de l'oral du 26 novembre. Dix minutes, et l'avancement redevient un fait au
+   lieu d'une hypothèse.
 
 ### Jour par jour
 
 | Jour | Le matin | Le bloc | Ce qu'on vise |
 |---|---|---|---|
-| **mer. 2** | Dév. log 8 h – 10 h 40 | 11 h 15 – 16 h | Bookings (10 min) · **finir le TP5** · 1re passe de fiches Dév. log |
-| **jeu. 3** | Anglais 8 h 55 – 11 h 35 | 12 h 30 – 15 h 30 | Anglais : une rédaction chronométrée + fiches grammaire et vocabulaire |
-| **ven. 4** | Philo — **test Nussbaum/Phillips, 5 %** | 11 h 45 – 12 h 45 | À chaud : noter les questions d'entrevue. C'est la même matière. |
+| **jeu. 3** ← *aujourd'hui* | Anglais 8 h 55 – 11 h 35 · **l'oral 30 % tombe peut-être ici** | 12 h 30 – 15 h 30 | 30 min à voix haute **avant** le cours · puis une rédaction chronométrée 60 min pour le final du 10 |
+| **ven. 4** | Philo — **test Nussbaum/Phillips, 5 %** | 11 h 45 – 12 h 45 | 🔴 **11 h 35 : le lien Bookings et les 4 questions, en personne.** Puis les noter à chaud. |
 | **sam. 5** | — | 9 h – 12 h | Littérature : banque de citations de *Marie-Claire* + squelette d'intro et de conclusion |
-| **dim. 6** | — | 16 h – 18 h | **Entrevue de philo à voix haute, chronométrée.** Première répétition complète. |
+| **dim. 6** — *la date limite réelle* | — | 9 h – 12 h · 16 h – 18 h | **Examen blanc de Dév. log sur papier** · **entrevue de philo à voix haute, chronométrée** |
 | **lun. 7** | Dév. log + Prog. Web — 4 h 25 de cours | 16 h 30 – 18 h | Dernière passe Prog. Web. Le TP5 est déjà rendu. |
 | **mar. 8** | 🔴 **Dissertation de français — 30 %** | 13 h 30 – 16 h 30 | Bascule immédiate sur Dév. log : dernière passe |
 | **mer. 9** | 🔴 **Final Dév. logiciels — 35 %** | 11 h 15 – 16 h | Bascule sur l'anglais |
