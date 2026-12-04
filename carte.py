@@ -99,7 +99,7 @@ def taches_du_jour(data, jour, actifs):
 
     # Les retards remontent en haut, mais jamais plus de deux : sinon ils mangent
     # la journée. Une fois la tâche réglée, la retirer de donnees-session.json.
-    retards = []
+    retards, admin = [], []
     for t in data["taches_admin"]:
         if t["pour"] == "recurrent":
             continue
@@ -107,13 +107,22 @@ def taches_du_jour(data, jour, actifs):
         if echeance < jour and t.get("urgent"):
             retards.append(("RETARD", t["quoi"]))
         elif 0 <= (echeance - jour).days <= 3:
-            taches.append(("ADMIN", t["quoi"]))
-    taches = retards[:2] + taches
+            admin.append(("ADMIN", t["quoi"]))
 
-    for l in data["lectures"]:
+    # Une lecture en retard porte presque toujours l'évaluation qui vient : elle ne doit
+    # pas disparaître de la carte. Les plus récemment dues passent devant, parce que ce
+    # sont elles qui alimentent l'examen le plus proche.
+    en_retard, proches = [], []
+    for l in sorted(data["lectures"], key=lambda x: x["pour"], reverse=True):
         reste = (d(l["pour"]) - jour).days
-        if 0 <= reste <= 6:
-            taches.append(("LECTURE", "%s  (pour le %s)" % (l["quoi"], court(d(l["pour"])))))
+        libelle = "%s  (pour le %s)" % (l["quoi"], court(d(l["pour"])))
+        if -30 <= reste < 0:
+            en_retard.append(("RETARD", "Lire %s  (était pour le %s)"
+                              % (l["quoi"], court(d(l["pour"])))))
+        elif 0 <= reste <= 6:
+            proches.append(("LECTURE", libelle))
+
+    taches = retards[:2] + en_retard[:2] + admin[:2] + proches[:1]
 
     focus = set()
     for b in blocs_du_jour(data, jour):
@@ -129,7 +138,7 @@ def taches_du_jour(data, jour, actifs):
     for e in liste[:4]:
         taches.append((etape(e), "%s — %s" % (data["cours"][e["cours"]]["nom"], e["titre"])))
 
-    return taches[:7]
+    return taches[:8]
 
 
 def etape(e):

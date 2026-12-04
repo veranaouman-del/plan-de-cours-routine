@@ -69,7 +69,19 @@ Réglages → Routines de l'app Claude, tous les jours à 6 h 30.
    18 septembre en clair. Maintenant tout vient de `donnees-session.json` : une échéance
    qui bouge se change à un seul endroit.
 5. **Les liens d'export Canva expirent** (~16 à 24 h). Le texte, lui, reste lisible pour toujours.
-6. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
+6. **Le Pillow du système est cassé** dans l'environnement Claude (`ImportError: cannot
+   import name '_imaging'`), et un `pip install` normal ne le répare pas : le paquet
+   `dist-packages` masque l'installation. Passer par un venv :
+   `python3 -m venv /tmp/venv && /tmp/venv/bin/pip install pillow`, puis
+   `/tmp/venv/bin/python carte.py`. La sortie `--texte`, elle, n'a pas besoin de Pillow.
+7. **Les lectures en retard étaient invisibles.** `carte.py` n'affichait que les lectures
+   des 6 jours à venir : une lecture dépassée disparaissait de la carte, alors que c'est
+   justement elle qui porte l'examen suivant. Corrigé le 4 décembre — les lectures en
+   retard de moins de 30 jours remontent en haut, les plus récemment dues d'abord.
+8. **Les tâches admin se périment en silence.** La liste était restée figée en septembre :
+   le carton #723 occupait encore la première ligne de la carte à huit jours des finaux.
+   Les tâches réglées ou périmées vont dans `_taches_admin_reglees`, pas à la poubelle.
+9. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
    l'environnement Claude. L'image doit être glissée à la main, ou passer par un lien.
 
 ## Points à confirmer auprès des profs

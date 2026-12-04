@@ -101,11 +101,19 @@
   ],
 
   "taches_admin": [
-    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": true, "note": "En retard depuis la semaine 3."},
-    {"quoi": "Anglais : confirmer par MIO la date du midterm oral (8 oct ?)",   "pour": "2026-09-24", "urgent": true},
-    {"quoi": "Français : demander à Julie Chamberland pourquoi le mardi 6 octobre saute au calendrier", "pour": "2026-09-29", "urgent": false},
-    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon (le PDF reçu est une version Hiver 2026)", "pour": "2026-09-25", "urgent": true},
-    {"quoi": "Éthique : s'inscrire sur Microsoft Bookings pour l'entrevue finale (40 %)", "pour": "2026-11-20", "urgent": false},
+    {"quoi": "Éthique : obtenir le lien Microsoft Bookings ET les 4 questions de l'entrevue finale (40 %)", "pour": "2026-11-20", "urgent": true, "note": "14e jour sans lien. Vendredi 4 decembre, 11 h 35, a la sortie du cours : derniere fenetre en personne avant l'entrevue du 11."},
+    {"quoi": "LÉA : confirmer les 12 évaluations passées non vérifiées (131 % de points)", "pour": "2026-12-03", "urgent": true, "note": "Commencer par le TP4 EF Core (Web) dont depend le TP5, puis le TP4 MVVM (dev. logiciels, 10 %)."},
+    {"quoi": "LÉA : relever l'heure et le local exacts des quatre examens finaux", "pour": "2026-12-05", "urgent": true},
+    {"quoi": "Anglais : noter si l'oral final (30 %) a eu lieu le 26 nov. ou le 3 déc., puis corriger ce fichier", "pour": "2026-12-04", "urgent": true, "note": "Le cours du 3 decembre a tranche la question. Mettre fait:true sur la bonne ligne et l'avancement redevient un fait."},
+    {"quoi": "Prog. Web : finir et déposer le TP5 (fetch + API) avant dimanche 6 au soir", "pour": "2026-12-06", "urgent": true, "note": "Dernier livrable de la session. A partir du 7, chaque soiree ne sert plus qu'a l'examen du lendemain."},
+    {"quoi": "Littérature : avoir Oscar et la dame rose en main avant le week-end du 12-13", "pour": "2026-12-11", "urgent": false, "note": "Les cercles du 15 valent 10 %."},
     {"quoi": "Anglais : vérifier les Communiqués MIO/LÉA chaque mercredi soir", "pour": "recurrent", "urgent": false}
+  ],
+
+  "_taches_admin_reglees": [
+    {"quoi": "Anglais : carton #723 + photo du reçu", "pour": "2026-09-18", "clos": "2026-12-04", "pourquoi": "Echeance depassee de 11 semaines, objet de debut de session : sans objet a huit jours de la fin."},
+    {"quoi": "Anglais : confirmer par MIO la date du midterm oral du 8 octobre", "pour": "2026-09-24", "clos": "2026-12-04", "pourquoi": "Le midterm est passe depuis deux mois."},
+    {"quoi": "Français : pourquoi le mardi 6 octobre saute au calendrier du groupe 00009", "pour": "2026-09-29", "clos": "2026-12-04", "pourquoi": "Date passee, sans consequence sur la dissertation terminale."},
+    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon", "pour": "2026-09-25", "clos": "2026-12-04", "pourquoi": "Remplace par la seule question qui compte encore : le lien Bookings et les 4 questions de l'entrevue."}
   ]
 }

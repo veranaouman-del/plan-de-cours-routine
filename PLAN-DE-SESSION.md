@@ -9,6 +9,69 @@ Semaine d'études et d'encadrement : **12 au 16 octobre**
 
 ---
 
+## 0. La dernière ligne droite — du 4 au 15 décembre
+
+> Cette section remplace tout le reste jusqu'à la fin de la session. Les sections 1 à 10
+> expliquent *pourquoi* le plan est bâti comme ça ; celle-ci dit *quoi faire*, jour par jour.
+
+**Il reste 174 % de points à jouer entre le 8 et le 11 décembre**, et une seule règle les
+gouverne : **rien ne s'apprend après le dimanche 6 décembre au soir.** À partir du lundi 7,
+chaque soirée ne sert plus qu'à l'examen du lendemain matin. Tout ce qui n'est pas prêt le
+6 ne le sera pas.
+
+Ce qui veut dire qu'il ne reste, concrètement, que **trois journées de travail utile** :
+vendredi 4 (après-midi), samedi 5 et dimanche 6.
+
+### Les deux choses qui ne se rattrapent pas
+
+**1. Le lien Bookings et les 4 questions de l'entrevue de philo (40 %).**
+C'est la plus grosse note de la session et elle est encore derrière une porte fermée. Sans
+les quatre questions, il n'y a **rien à répéter** ce week-end — et une entrevue de 20 minutes
+ne se prépare pas en lisant. **Vendredi 4, 11 h 35, à la sortie du cours d'Éthique : c'est la
+dernière fenêtre en personne.** Après, il ne reste que l'écrit et l'espoir d'une réponse.
+Poser les deux questions dans le même échange, pas l'une puis l'autre.
+
+**2. Le TP5 de Prog. Web (fetch + API), à remettre le 11.**
+C'est le dernier livrable de la session, et il s'appuie sur EF Core — donc sur le TP4, dont
+le dépôt n'est pas confirmé. Chez Lacasse comme chez Grenier, **un travail en retard vaut
+zéro** : déposer une version imparfaite le dimanche 6 vaut infiniment mieux qu'une version
+parfaite le lundi 14. Le finir ce week-end, pas la semaine prochaine.
+
+### Jour par jour
+
+| Jour | Le matin | Le reste de la journée |
+|---|---|---|
+| **ven. 4 déc.** | ⚖️ **Test Nussbaum / Phillips (5 %)**, 8 h 55 · E204 — *table comparative en main* | 🔴 **11 h 35 : le lien Bookings + les 4 questions** · 🌐 cours de Web 13 h 30 · 📕 le soir, *Marie-Claire* p. 146-197 |
+| **sam. 5 déc.** | 📕 9 h – 12 h — **deux plans de dissertation chronométrés 40 min** + le carnet de citations | 🌐 **finir le TP5** · ⚖️ questions 1 et 2 **à voix haute**, chronométrées |
+| **dim. 6 déc.** *(la date limite réelle)* | 💻 9 h – 12 h — **examen blanc de dév. logiciels, sur papier** | 🌐 **déposer le TP5** · ⚖️ questions 3 et 4 à voix haute · 16 h – 18 h rattrapage. **Après ça, plus rien de neuf.** |
+| **lun. 7 déc.** | 💻 cours 10 h 45 · 🌐 cours 13 h 30 — **poser les dernières questions aux deux profs** | 📕 16 h 30 – 19 h : **français seulement** — plan, citations, intro. **Puis dormir.** |
+| **mar. 8 déc.** | 📕 **DISSERTATION TERMINALE — 30 %**, 8 h 55 · A208 — *garder 10 min pour la langue, c'est 25 % des points* | 💻 bascule immédiate sur dév. logiciels : **l'examen de demain, jamais celui du matin** |
+| **mer. 9 déc.** | 💻 **EXAMEN FINAL DÉV. LOGICIELS — 35 %**, 8 h · A307 | 🗣️ 11 h 15 – 16 h : l'anglais écrit du lendemain |
+| **jeu. 10 déc.** | 🗣️ **FINAL READING & WRITING — 30 %**, 8 h 55 · A311 | ⚖️🌐 répéter l'entrevue **deux fois à voix haute**, puis les fiches de Web |
+| **ven. 11 déc.** *(79 points en un jour)* | ⚖️ **ENTREVUE FINALE — 40 %** *(avec la table comparative)* | 🌐 **EXAMEN FINAL PROG. WEB — 35 %**, 13 h 30 · *TP5 déjà remis* |
+| **sam. 12 – lun. 14** | 📕 *Oscar et la dame rose* + les 2 scènes de *La vie est belle* | Rien d'autre. C'est fini. |
+| **mar. 15 déc.** | 📕 **CERCLES DE DISCUSSION — 10 %** · A208 | — |
+
+### Si l'entrevue de philo peut être déplacée
+
+Le vendredi 11 porte **79 points** : l'entrevue (40 %) et le final de Web (35 %) le même jour.
+Si les plages Bookings offrent autre chose, **prendre un créneau le lundi 14 ou plus tard** :
+ça sépare les deux plus grosses notes qui restent et ça libère le jeudi soir pour réviser le
+Web au lieu de répéter l'oral. Si les seules plages sont le 11, prendre **la plus tardive de
+la matinée** et traiter le jeudi soir comme une soirée d'entrevue, pas de Web.
+
+### Le filet
+
+Le bloc du **dimanche 16 h – 18 h** reste le rattrapage. S'il n'y a rien à rattraper, il sert
+à prendre de l'avance sur la dissertation du 8. Il ne se perd jamais.
+
+**Règle de triage pour les trois jours qui restent**, quand tout ne rentre pas :
+le TP5 (livrable, zéro si en retard) passe avant la révision ; l'entrevue à 40 % passe avant
+le final de Web à 35 % ; et **une lecture non faite de *Marie-Claire* coûte plus cher qu'une
+heure de fiches**, parce que la dissertation du 8 porte directement dessus.
+
+---
+
 ## 1. Où tu en es
 
 Au 18 septembre (semaine 4 sur 15), **4 % de ta session est joué**. Rien n'est perdu,
