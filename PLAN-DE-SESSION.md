@@ -7,6 +7,9 @@ Semaine d'études et d'encadrement : **12 au 16 octobre**
 > `carte.py` pour fabriquer la carte du jour. Quand une date bouge, on la change
 > **dans le JSON**, et tout le reste suit.
 
+> ⏱ **6 décembre — il reste cinq jours de session.** Le plan jour par jour du sprint
+> final est à la [section 11](#11-le-sprint-final--du-6-au-15-décembre), en bas de ce document.
+
 ---
 
 ## 1. Où tu en es
@@ -366,3 +369,102 @@ compteurs J-x · et la part de ta note déjà jouée, cours par cours.
 Quand une échéance bouge, quand un travail est fait, quand une tâche administrative est
 réglée : **tu modifies `donnees-session.json`, et rien d'autre.** La carte du lendemain
 en tiendra compte toute seule.
+
+
+---
+
+## 11. Le sprint final — du 6 au 15 décembre
+
+> Écrit le **dimanche 6 décembre**, semaine 14 sur 15. Il reste **cinq journées de cours** et
+> **184 points de pondération** à jouer — dont **174 % entre le 8 et le 11 décembre**.
+> Cette section remplace la semaine type : la semaine 15 ne se vit pas comme les autres.
+
+### Ce qui reste, par ordre d'arrivée
+
+| Quand | Quoi | Poids | Difficulté | Temps alloué |
+|---|---|---|---|---|
+| mardi 8, 8 h 55 · A208 | 📕 Dissertation terminale, en classe | **30 %** | ●●●●○ | 5 h 30 |
+| mercredi 9, 8 h 00 · A307 | 💻 Examen final Dév. logiciels | **35 %** | ●●○○○ | 4 h 30 |
+| jeudi 10, 8 h 55 · A311 | 🗣️ Final Reading & Writing | **30 %** | ●●●○○ | 4 h 45 |
+| vendredi 11, matin | ⚖️ **Entrevue finale de philo** ⚠️ | **40 %** | ●●●●○ | 5 h 30 |
+| vendredi 11, 13 h 30 · A307 | 🌐 Examen final Prog. Web (+ TP5 déjà remis) | **39 %** | ●●○○○ | 4 h |
+| mardi 15 · A208 | 📕 Cercles de discussion | 10 % | ●●●●○ | 4 h |
+
+Le temps alloué suit la difficulté retenue, pas seulement le poids : les deux examens de
+programmation pèsent lourd mais jouent sur ton terrain, alors que la philo et le français te
+coûtent presque le double d'heures pour le même nombre de points.
+
+⚠️ L'entrevue d'Éthique est **la seule note de la session qui puisse encore tomber à zéro pour
+une raison purement administrative** : sans créneau Microsoft Bookings, il n'y a pas d'entrevue.
+
+### Jour par jour
+
+**🔵 Dimanche 6 décembre — aujourd'hui, et la vraie date limite**
+- `7 h 00` · **dix minutes, avant tout le reste** — ⚖️ relancer Cyndelle Gagnon par MIO : **le lien
+  Bookings *et* les quatre questions annoncées**, dans le même message. 16ᵉ jour sans créneau, et
+  la fenêtre en personne est passée. 📋 Puis **une seule ouverture de LÉA** : les 12 lignes non
+  confirmées (**TP4 EF Core d'abord**, le TP5 s'appuie dessus), puis l'heure et le local des
+  quatre finaux.
+- `9 h 00 – 12 h 00` · 💻 **Examen blanc de dév. logiciels, sur papier**, sans correction et sans
+  autocomplétion. C'est la forme exacte de mercredi matin.
+- `13 h 00 – 14 h 00` · 🌐 **Déposer le TP5 (fetch + API).** Aujourd'hui — pas jeudi soir, pas
+  vendredi matin. Chez Lacasse, un travail en retard vaut zéro.
+- `14 h 00 – 16 h 00` · ⚖️ **Questions 3 et 4 de l'entrevue, à voix haute, debout, chronométrées.**
+  Un oral de 20 minutes ne se prépare pas en lisant.
+- `16 h 00 – 18 h 00` · 🔁 Rattrapage : *Marie-Claire* p. 146-197 si ce n'est pas lu, sinon le
+  carnet de citations classées par thème.
+- **Après ce soir, plus rien de neuf n'entre.** À partir de lundi, chaque soirée ne sert qu'à
+  l'examen du lendemain matin.
+
+**🔵 Lundi 7 décembre — la veille du premier final**
+- `10 h 45` A307 et `13 h 30` A307 : en classe, **poser les dernières questions à Grenier et à
+  Lacasse** — *qu'est-ce qui tombe exactement à l'examen final ?* Cette seule question vaut des
+  heures de révision à l'aveugle.
+- `16 h 30 – 19 h 00` · 📕 **Français seulement** : un plan, les citations, l'introduction rédigée.
+- `19 h 00` · On arrête. **Dormir fait partie de la préparation.**
+
+**🔴 Mardi 8 décembre — DISSERTATION TERMINALE, 30 %**
+- `8 h 55 – 12 h 30` A208 · l'épreuve. **Garder les 10 dernières minutes pour la relecture
+  linguistique : la langue vaut 25 % des points.**
+- `13 h 30 – 16 h 30` · 💻 Bascule immédiate sur **l'examen de demain, jamais celui du matin** :
+  les exercices dirigés refaits sans la correction.
+- `19 h 00 – 20 h 30` · 💻 Un dernier examen blanc chronométré, à partir des contrôles 1 et 2.
+
+**🔴 Mercredi 9 décembre — EXAMEN FINAL DÉV. LOGICIELS, 35 %**
+- `8 h 00 – 10 h 40` A307 · l'examen.
+- `11 h 15 – 16 h 00` · 🗣️ Anglais : **une rédaction complète chronométrée** vaut dix relectures
+  de notes. Puis le vocabulaire *Odyssey*, et la partie *reading* à voix haute.
+
+**🔴 Jeudi 10 décembre — FINAL READING & WRITING, 30 %** · la journée charnière
+- `8 h 55 – 11 h 35` A311 · l'examen.
+- `12 h 30 – 15 h 30` · ⚖️ **L'entrevue en entier, deux fois, à voix haute et chronométrée**, avec
+  la table comparative que tu auras le droit d'avoir en main. T'enregistrer, réécouter une fois.
+- `19 h 00 – 21 h 00` · 🌐 Les fiches de Prog. Web — ce qui a bloqué aux TP3 et TP4 est exactement
+  ce qui revient à l'examen. **Le TP5 est déjà remis depuis dimanche.**
+
+**🔴 Vendredi 11 décembre — ENTREVUE 40 % + EXAMEN WEB 35 % · 75 points en une journée**
+- `7 h 00 – 8 h 30` · ⚖️ Relire **uniquement** la table par penseur. Aucune matière nouvelle.
+- `matin` · l'entrevue de 20 minutes, notes en main.
+- `11 h 45 – 13 h 00` · Manger, puis survoler l'aide-mémoire Web. Rien de lourd.
+- `13 h 30 – 16 h 10` A307 · l'examen final de Prog. Web.
+- `16 h 10` · **Session terminée.**
+
+**⚪ Samedi 12 → lundi 14 décembre — le rattrapage, enfin**
+- Samedi : rien. C'est mérité, et c'était prévu depuis le mois d'août.
+- Dimanche `9 h – 12 h` · 📕 *Oscar et la dame rose* + les deux scènes de *La vie est belle*.
+- Lundi `16 h – 18 h` · 📕 Cinq points de discussion rédigés, une citation chacun.
+
+**🟠 Mardi 15 décembre · A208 — Cercles de discussion, 10 %.** La dernière note de la session.
+
+### Si tu prends du retard cette semaine
+
+Il n'y a plus de marge : **samedi 12 au matin est le seul tampon qui reste.** Dans l'ordre, ce
+qu'on sacrifie si une journée déborde :
+
+1. La révision Web du jeudi soir — l'examen se prépare mercredi, et le TP5 est déjà remis.
+2. Le deuxième passage de l'entrevue du jeudi après-midi.
+3. La lecture du dimanche 13 — elle se déplace au lundi 14, les cercles valent 10 %.
+
+**Ce qu'on ne sacrifie jamais :** la relance Bookings de ce matin (40 %), la relecture
+linguistique de l'épreuve de français (25 % des points), la remise du TP5 ce soir, et le premier
+passage de l'entrevue à voix haute du jeudi.

@@ -101,11 +101,12 @@
   ],
 
   "taches_admin": [
-    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": true, "note": "En retard depuis la semaine 3."},
-    {"quoi": "Anglais : confirmer par MIO la date du midterm oral (8 oct ?)",   "pour": "2026-09-24", "urgent": true},
-    {"quoi": "Français : demander à Julie Chamberland pourquoi le mardi 6 octobre saute au calendrier", "pour": "2026-09-29", "urgent": false},
-    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon (le PDF reçu est une version Hiver 2026)", "pour": "2026-09-25", "urgent": true},
-    {"quoi": "Éthique : s'inscrire sur Microsoft Bookings pour l'entrevue finale (40 %)", "pour": "2026-11-20", "urgent": false},
-    {"quoi": "Anglais : vérifier les Communiqués MIO/LÉA chaque mercredi soir", "pour": "recurrent", "urgent": false}
+    {"quoi": "Éthique : relancer Cyndelle Gagnon par MIO — le lien Bookings de l'entrevue (40 %) ET les 4 questions annoncées", "pour": "2026-12-06", "urgent": true, "note": "16e jour sans créneau. Plus aucune fenêtre en personne avant le 11."},
+    {"quoi": "LÉA, une seule ouverture : les 12 lignes non confirmées (TP4 EF Core d'abord) + l'heure et le local des quatre finaux", "pour": "2026-12-06", "urgent": true, "note": "131 % de points au statut incertain. Dix minutes règlent tout."},
+    {"quoi": "Prog. Web : déposer le TP5 (fetch + API) aujourd'hui, pas vendredi", "pour": "2026-12-06", "urgent": true},
+    {"quoi": "Anglais : noter si l'oral final (30 %) a eu lieu le 26 nov. ou le 3 déc., puis corriger ce fichier", "pour": "2026-12-10", "urgent": false},
+    {"quoi": "Littérature : avoir Oscar et la dame rose + les 2 scènes de La vie est belle en main avant le week-end du 12-13", "pour": "2026-12-11", "urgent": false},
+    {"quoi": "Anglais : carton #723 + photo du reçu, si ce n'est toujours pas réglé", "pour": "2026-12-11", "urgent": false},
+    {"quoi": "Vérifier les Communiqués MIO/LÉA chaque soir jusqu'au 11 décembre", "pour": "recurrent", "urgent": false}
   ]
 }
