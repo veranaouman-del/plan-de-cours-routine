@@ -89,7 +89,11 @@ def cours_du_jour(data, jour):
 
 
 def blocs_du_jour(data, jour):
-    return [b for b in data["blocs_travail"] if b["jour"] == jour.isoweekday()]
+    """Les blocs dates (semaine d'examens, semaine finale) ecrasent la semaine type."""
+    speciaux = [b for b in data["blocs_travail"] if b.get("date") == jour.isoformat()]
+    if speciaux:
+        return speciaux
+    return [b for b in data["blocs_travail"] if b.get("jour") == jour.isoweekday()]
 
 
 def taches_du_jour(data, jour, actifs):

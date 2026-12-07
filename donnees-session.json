@@ -41,7 +41,18 @@
     {"jour": 4, "debut": "12:30", "fin": "15:30", "titre": "GROS BLOC — Anglais + prise d'avance",  "focus": ["anglais"]},
     {"jour": 5, "debut": "11:45", "fin": "12:45", "titre": "Philo à chaud — relire les notes du matin", "focus": ["philo"]},
     {"jour": 6, "debut": "09:00", "fin": "12:00", "titre": "Lectures longues (roman, textes de philo)", "focus": ["litt", "philo"]},
-    {"jour": 7, "debut": "16:00", "fin": "18:00", "titre": "RATTRAPAGE + plan de la semaine", "focus": ["rattrapage"]}
+    {"jour": 7, "debut": "16:00", "fin": "18:00", "titre": "RATTRAPAGE + plan de la semaine", "focus": ["rattrapage"]},
+
+    {"date": "2026-12-07", "debut": "16:30", "fin": "19:00", "titre": "DISSERTATION DEMAIN — plan type, citations, grille de langue", "focus": ["litt"]},
+    {"date": "2026-12-08", "debut": "13:30", "fin": "17:00", "titre": "DÉV. LOG FINAL (35 %) — code sur papier, exos sans correction", "focus": ["devlog"]},
+    {"date": "2026-12-09", "debut": "11:15", "fin": "13:00", "titre": "TP5 Web — FINIR ET REMETTRE MAINTENANT, pas vendredi", "focus": ["web"]},
+    {"date": "2026-12-09", "debut": "13:30", "fin": "16:30", "titre": "ANGLAIS FINAL DEMAIN (30 %) — writing chronométré + reading", "focus": ["anglais"]},
+    {"date": "2026-12-10", "debut": "12:30", "fin": "15:00", "titre": "PHILO ENTREVUE (40 %) — fiche de notes + répétition À VOIX HAUTE", "focus": ["philo"]},
+    {"date": "2026-12-10", "debut": "15:30", "fin": "18:00", "titre": "WEB FINAL (35 %) — relire les 5 TP, refaire les blocages", "focus": ["web"]},
+    {"date": "2026-12-11", "debut": "12:15", "fin": "13:15", "titre": "Web — dernier survol avant l'examen de 13 h 30", "focus": ["web"]},
+    {"date": "2026-12-12", "debut": "10:00", "fin": "12:30", "titre": "SESSION TERMINÉE — lecture Oscar et la dame rose (cercles du 15)", "focus": ["litt"]},
+    {"date": "2026-12-13", "debut": "14:00", "fin": "16:00", "titre": "Les 2 scènes de La vie est belle + notes pour les cercles", "focus": ["litt"]},
+    {"date": "2026-12-14", "debut": "16:00", "fin": "18:00", "titre": "Cercles de discussion — préparer mes interventions", "focus": ["litt"]}
   ],
   "_blocs": "Vendredi soir et samedi apres-midi/dimanche matin sont volontairement vides. Ne pas les remplir : c'est ce qui rend le reste tenable.",
 
@@ -101,11 +112,10 @@
   ],
 
   "taches_admin": [
-    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": true, "note": "En retard depuis la semaine 3."},
-    {"quoi": "Anglais : confirmer par MIO la date du midterm oral (8 oct ?)",   "pour": "2026-09-24", "urgent": true},
-    {"quoi": "Français : demander à Julie Chamberland pourquoi le mardi 6 octobre saute au calendrier", "pour": "2026-09-29", "urgent": false},
-    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon (le PDF reçu est une version Hiver 2026)", "pour": "2026-09-25", "urgent": true},
-    {"quoi": "Éthique : s'inscrire sur Microsoft Bookings pour l'entrevue finale (40 %)", "pour": "2026-11-20", "urgent": false},
-    {"quoi": "Anglais : vérifier les Communiqués MIO/LÉA chaque mercredi soir", "pour": "recurrent", "urgent": false}
+    {"quoi": "Éthique : CONFIRMER mon créneau Microsoft Bookings pour l'entrevue finale (40 %) — si rien n'est réservé, c'est l'urgence n° 1 de la session", "pour": "2026-12-07", "urgent": true, "note": "Plus grosse note de la session. Une entrevue manquée ne se reprend pas."},
+    {"quoi": "Prog Web : remettre le TP5 (fetch + API) dans LÉA — viser mercredi, pas vendredi", "pour": "2026-12-09", "urgent": true},
+    {"quoi": "Anglais : vérifier dans LÉA/MIO qu'aucune pièce ne manque à mon dossier avant le final (carton #723, reçu)", "pour": "2026-12-09", "urgent": false},
+    {"quoi": "Littérature : confirmer l'heure des cercles de discussion du 15 décembre", "pour": "2026-12-11", "urgent": false},
+    {"quoi": "Vérifier les Communiqués MIO/LÉA chaque soir — en semaine d'examens, un local peut changer", "pour": "recurrent", "urgent": false}
   ]
 }

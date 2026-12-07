@@ -68,8 +68,12 @@ Réglages → Routines de l'app Claude, tous les jours à 6 h 30.
 4. **La carte n'est plus codée en dur.** Avant, `carte.py` contenait le contenu du
    18 septembre en clair. Maintenant tout vient de `donnees-session.json` : une échéance
    qui bouge se change à un seul endroit.
-5. **Les liens d'export Canva expirent** (~16 à 24 h). Le texte, lui, reste lisible pour toujours.
-6. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
+5. **Les blocs de travail peuvent être datés.** Un bloc de `blocs_travail` avec un champ
+   `"date": "2026-12-09"` au lieu de `"jour": 3` ne vaut que ce jour-là et **écrase** la
+   semaine type. C'est ce qui permet de planifier une semaine d'examens heure par heure
+   sans toucher au reste de la session.
+6. **Les liens d'export Canva expirent** (~16 à 24 h). Le texte, lui, reste lisible pour toujours.
+7. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
    l'environnement Claude. L'image doit être glissée à la main, ou passer par un lien.
 
 ## Points à confirmer auprès des profs
