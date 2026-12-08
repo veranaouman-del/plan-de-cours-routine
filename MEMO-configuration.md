@@ -6,7 +6,7 @@ Tout ce qu'il faut pour reconstruire le système si la session Claude est perdue
 
 | Fichier | Rôle |
 |---|---|
-| `donnees-session.json` | **Source de vérité unique** : horaire, blocs de travail, toutes les évaluations, lectures, tâches admin. C'est le seul fichier à modifier au quotidien. |
+| `donnees-session.json` | **Source de vérité unique** : horaire, blocs de travail, toutes les évaluations, lectures, tâches admin. C'est le seul fichier à modifier au quotidien. `blocs_speciaux` surcharge l'horaire type pour une date précise — indispensable en semaine d'examens, où le bloc du mardi n'appartient plus au français mais à l'examen du lendemain. Une liste vide = journée volontairement libre. |
 | `carte.py` | Génère la carte du jour à partir du JSON. `python3 carte.py` (image), `--texte` (Slack), + une date en argument pour n'importe quel jour. |
 | `PLAN-DE-SESSION.md` | Le plan complet de la session : semaines rouges, semaine type, découpage des gros travaux, méthodes par cours, rattrapage. |
 
@@ -68,8 +68,13 @@ Réglages → Routines de l'app Claude, tous les jours à 6 h 30.
 4. **La carte n'est plus codée en dur.** Avant, `carte.py` contenait le contenu du
    18 septembre en clair. Maintenant tout vient de `donnees-session.json` : une échéance
    qui bouge se change à un seul endroit.
-5. **Les liens d'export Canva expirent** (~16 à 24 h). Le texte, lui, reste lisible pour toujours.
-6. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
+5. **Les tâches admin périmées masquent celles qui comptent.** La carte ne montre que
+   deux lignes `RETARD`, et seules les tâches marquées `urgent` y entrent. En décembre,
+   quatre rappels de septembre occupaient ces deux places pendant que l'inscription à
+   l'entrevue de philo (40 %) restait invisible, faute d'être marquée urgente. Purger les
+   tâches devenues sans objet, et marquer `urgent` tout ce qui peut encore coûter des points.
+6. **Les liens d'export Canva expirent** (~16 à 24 h). Le texte, lui, reste lisible pour toujours.
+7. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
    l'environnement Claude. L'image doit être glissée à la main, ou passer par un lien.
 
 ## Points à confirmer auprès des profs

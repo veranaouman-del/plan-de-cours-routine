@@ -89,6 +89,9 @@ def cours_du_jour(data, jour):
 
 
 def blocs_du_jour(data, jour):
+    speciaux = data.get("blocs_speciaux", {}).get(jour.isoformat())
+    if speciaux is not None:
+        return speciaux
     return [b for b in data["blocs_travail"] if b["jour"] == jour.isoweekday()]
 
 
@@ -313,9 +316,9 @@ def image(data, jour, sortie):
         p = actifs[0]
         dr.rounded_rectangle([40, y, W - 40, y + 102], radius=12, fill=ORANGE)
         dr.text((66, y + 14), "PRIORITÉ DU JOUR", font=f(18, True), fill="#7c3d07")
-        libelle = "%s — %s" % (p["titre"], jx(p["reste"]))
-        dr.text((66, y + 44), tronque(libelle, f(22, True), 640), font=f(22, True), fill="#1f2937")
-        dr.text((66, y + 74), tronque(data["cours"][p["cours"]]["nom"], f(17), 640), font=f(17), fill="#7c3d07")
+        dr.text((66, y + 42), tronque(p["titre"], f(22, True), 630), font=f(22, True), fill="#1f2937")
+        sous = "%s  ·  %s" % (data["cours"][p["cours"]]["nom"], jx(p["reste"]))
+        dr.text((66, y + 74), tronque(sous, f(17, True), 630), font=f(17, True), fill="#7c3d07")
         if p["poids"]:
             dr.text((W - 146, y + 34), "%d %%" % p["poids"], font=f(36, True), fill="#1f2937")
         y += 128
@@ -327,7 +330,7 @@ def image(data, jour, sortie):
         dr.rounded_rectangle([44, y + 2, 66, y + 24], radius=5, outline=GREY, width=2)
         dr.rounded_rectangle([80, y, 80 + 110, y + 26], radius=6, fill=couleur)
         dr.text((88, y + 4), tronque(tag, f(14, True), 96), font=f(14, True), fill=WHITE)
-        dr.text((202, y + 1), tronque(t, f(19), W - 250), font=f(19), fill=DARK)
+        dr.text((202, y + 2), tronque(t, f(18), W - 238), font=f(18), fill=DARK)
         y += 38
 
     # échéances
@@ -337,10 +340,10 @@ def image(data, jour, sortie):
         co = data["cours"][e["cours"]]
         pastille = RED if e["reste"] <= 4 else (ORANGE if e["reste"] <= 12 else "#3b82f6")
         dr.ellipse([44, y + 6, 60, y + 22], fill=pastille)
-        dr.text((76, y), tronque(e["titre"], f(19, True), 372), font=f(19, True), fill=DARK)
-        dr.text((456, y + 1), tronque(co.get("court", co["nom"]), f(17), 150), font=f(17), fill=GREY)
-        dr.text((614, y), ("%d %%" % e["poids"]) if e["poids"] else "—", font=f(19, True), fill=pastille)
-        dr.text((684, y + 1), "%s · %s" % (court(d(e["date"])), jx(e["reste"])), font=f(17), fill=GREY)
+        dr.text((76, y + 2), tronque(e["titre"], f(17, True), 428), font=f(17, True), fill=DARK)
+        dr.text((512, y + 3), tronque(co.get("court", co["nom"]), f(15), 112), font=f(15), fill=GREY)
+        dr.text((630, y + 2), ("%d %%" % e["poids"]) if e["poids"] else "—", font=f(17, True), fill=pastille)
+        dr.text((686, y + 2), "%s · %s" % (court(d(e["date"])), jx(e["reste"])), font=f(16), fill=GREY)
         y += 36
 
     # blocs de travail
