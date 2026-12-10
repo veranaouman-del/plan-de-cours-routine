@@ -53,7 +53,7 @@
     {"cours": "devlog",  "titre": "TP3",                                  "date": "2026-10-23", "poids": 5,  "type": "tp",     "fait": false, "prep_jours": 5},
     {"cours": "devlog",  "titre": "Contrôle 2",                           "date": "2026-11-13", "poids": 5,  "type": "test",   "fait": false, "prep_jours": 5},
     {"cours": "devlog",  "titre": "TP4 (MVVM)",                           "date": "2026-11-20", "poids": 10, "type": "tp",     "fait": false, "prep_jours": 10},
-    {"cours": "devlog",  "titre": "Examen final",                         "date": "2026-12-09", "poids": 35, "type": "examen", "fait": false, "prep_jours": 21},
+    {"cours": "devlog",  "titre": "Examen final",                         "date": "2026-12-09", "poids": 35, "type": "examen", "fait": true},
 
     {"cours": "web",     "titre": "Remise TP1 — VueJS",                   "date": "2026-09-25", "poids": 4,  "type": "tp",     "fait": false, "prep_jours": 7, "poids_approx": true},
     {"cours": "web",     "titre": "Remise TP2 — Vue Router",              "date": "2026-10-09", "poids": 4,  "type": "tp",     "fait": false, "prep_jours": 7, "poids_approx": true},
@@ -101,8 +101,7 @@
   ],
 
   "taches_admin": [
-    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": true, "note": "En retard depuis la semaine 3."},
-    {"quoi": "Anglais : confirmer par MIO la date du midterm oral (8 oct ?)",   "pour": "2026-09-24", "urgent": true},
+    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": true, "note": "En retard depuis la semaine 3. Le 10 decembre est le DERNIER cours d'anglais : a regler en personne ce matin ou jamais."},
     {"quoi": "Français : demander à Julie Chamberland pourquoi le mardi 6 octobre saute au calendrier", "pour": "2026-09-29", "urgent": false},
     {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon (le PDF reçu est une version Hiver 2026)", "pour": "2026-09-25", "urgent": true},
     {"quoi": "Éthique : s'inscrire sur Microsoft Bookings pour l'entrevue finale (40 %)", "pour": "2026-11-20", "urgent": false},
