@@ -101,11 +101,10 @@
   ],
 
   "taches_admin": [
-    {"quoi": "Anglais : acheter le carton #723 et téléverser la photo du reçu", "pour": "2026-09-18", "urgent": true, "note": "En retard depuis la semaine 3."},
-    {"quoi": "Anglais : confirmer par MIO la date du midterm oral (8 oct ?)",   "pour": "2026-09-24", "urgent": true},
+    {"quoi": "Éthique : CRÉNEAU DE L'ENTREVUE FINALE (40 %) toujours non confirmé — 21e jour, l'épreuve est aujourd'hui", "pour": "2026-11-20", "urgent": true, "note": "Période d'éthique à 8 h 55 en E204 : dernière occasion de régler la date et l'heure de vive voix."},
+    {"quoi": "Anglais : carton #723 + photo du reçu — par MIO, le dernier cours est passé", "pour": "2026-09-18", "urgent": true, "note": "Plus aucun cours d'anglais : le MIO d'Aleksandra Serebrenik est le seul canal qui reste."},
     {"quoi": "Français : demander à Julie Chamberland pourquoi le mardi 6 octobre saute au calendrier", "pour": "2026-09-29", "urgent": false},
-    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon (le PDF reçu est une version Hiver 2026)", "pour": "2026-09-25", "urgent": true},
-    {"quoi": "Éthique : s'inscrire sur Microsoft Bookings pour l'entrevue finale (40 %)", "pour": "2026-11-20", "urgent": false},
+    {"quoi": "Éthique : faire confirmer les pondérations par Cyndelle Gagnon (le PDF reçu est une version Hiver 2026)", "pour": "2026-09-25", "urgent": false},
     {"quoi": "Anglais : vérifier les Communiqués MIO/LÉA chaque mercredi soir", "pour": "recurrent", "urgent": false}
   ]
 }
