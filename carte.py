@@ -55,6 +55,12 @@ def en_semaine_etudes(data, jour):
     return d(a) <= jour <= d(b)
 
 
+def hors_session(data, jour):
+    """Avant le premier cours ou apres le dernier : plus d'horaire, seulement
+    ce qui reste au calendrier (examens differes, oraux, remises tardives)."""
+    return not (d(data["session"]["debut"]) <= jour <= d(data["session"]["fin"]))
+
+
 # --------------------------------------------------------------------------
 # Moteur : qu'est-ce qui est actif aujourd'hui ?
 # --------------------------------------------------------------------------
@@ -83,12 +89,16 @@ def chantiers(data, jour):
 
 
 def cours_du_jour(data, jour):
-    if jour.isoweekday() > 5 or en_semaine_etudes(data, jour):
+    if jour.isoweekday() > 5 or en_semaine_etudes(data, jour) or hors_session(data, jour):
         return []
     return [c for c in data["horaire"] if c["jour"] == jour.isoweekday()]
 
 
 def blocs_du_jour(data, jour):
+    # Les blocs sont cales sur la semaine de cours : hors session, ils n'ont plus
+    # de sens. Ce qui reste a faire passe par les echeances encore au calendrier.
+    if hors_session(data, jour):
+        return []
     return [b for b in data["blocs_travail"] if b["jour"] == jour.isoweekday()]
 
 
@@ -101,7 +111,7 @@ def taches_du_jour(data, jour, actifs):
     # la journée. Une fois la tâche réglée, la retirer de donnees-session.json.
     retards = []
     for t in data["taches_admin"]:
-        if t["pour"] == "recurrent":
+        if t["pour"] == "recurrent" or t.get("fait"):
             continue
         echeance = d(t["pour"])
         if echeance < jour and t.get("urgent"):
@@ -173,7 +183,10 @@ def texte(data, jour):
     actifs = chantiers(data, jour)
     L = []
     L.append("MA JOURNÉE — %s %d %s" % (JOURS[jour.weekday()], jour.day, MOIS[jour.month - 1]))
-    if en_semaine_etudes(data, jour):
+    if hors_session(data, jour):
+        L.append("Session terminée depuis le %s — plus aucun cours à l'horaire"
+                 % court(d(data["session"]["fin"])))
+    elif en_semaine_etudes(data, jour):
         L.append("Semaine d'études et d'encadrement — aucun cours")
     elif sem:
         L.append("Semaine %d sur 15" % sem)
@@ -206,6 +219,8 @@ def texte(data, jour):
     if bj:
         for b in bj:
             L.append("• %s – %s  %s" % (b["debut"].replace(":", " h "), b["fin"].replace(":", " h "), b["titre"]))
+    elif hors_session(data, jour):
+        L.append("• Plus de bloc fixe — la préparation suit les échéances ci-dessous")
     else:
         L.append("• Journée libre — repos assumé")
     L.append("")
@@ -276,7 +291,9 @@ def image(data, jour, sortie):
     dr.rectangle([0, 0, W, 168], fill=RED)
     dr.text((40, 30), "MA JOURNÉE", font=f(50, True), fill=WHITE)
     soustitre = "%s %d %s" % (JOURS[jour.weekday()].capitalize(), jour.day, MOIS[jour.month - 1])
-    if en_semaine_etudes(data, jour):
+    if hors_session(data, jour):
+        soustitre += "  ·  Session terminée"
+    elif en_semaine_etudes(data, jour):
         soustitre += "  ·  Semaine d'études"
     elif sem:
         soustitre += "  ·  Semaine %d sur 15" % sem
@@ -355,7 +372,9 @@ def image(data, jour, sortie):
             dr.text((300, y + 11), tronque(b["titre"], f(18), 520), font=f(18), fill=GREY)
             y += 52
     else:
-        dr.text((44, y), "Journée libre — repos assumé, c'est prévu.", font=f(18), fill=GREY)
+        msg = ("Plus de bloc fixe — la préparation suit les échéances."
+               if hors_session(data, jour) else "Journée libre — repos assumé, c'est prévu.")
+        dr.text((44, y), msg, font=f(18), fill=GREY)
         y += 52
 
     # avancement — collé sous le contenu, la carte est rognée juste après
