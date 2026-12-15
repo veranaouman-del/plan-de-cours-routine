@@ -55,6 +55,19 @@ def en_semaine_etudes(data, jour):
     return d(a) <= jour <= d(b)
 
 
+def fin_reelle(data):
+    """Dernier jour où il se passe encore quelque chose : la fin officielle de la
+    session, ou la dernière évaluation si elle tombe plus tard."""
+    dates = [d(e["date"]) for e in data["evaluations"] if e.get("date")]
+    return max([d(data["session"]["fin"])] + dates)
+
+
+def session_finie(data, jour):
+    """Après la dernière évaluation : plus de cours, plus de blocs de travail.
+    Seules les tâches administratives survivent à la session."""
+    return jour > fin_reelle(data)
+
+
 # --------------------------------------------------------------------------
 # Moteur : qu'est-ce qui est actif aujourd'hui ?
 # --------------------------------------------------------------------------
@@ -83,12 +96,15 @@ def chantiers(data, jour):
 
 
 def cours_du_jour(data, jour):
-    if jour.isoweekday() > 5 or en_semaine_etudes(data, jour):
+    if (jour.isoweekday() > 5 or en_semaine_etudes(data, jour)
+            or session_finie(data, jour)):
         return []
     return [c for c in data["horaire"] if c["jour"] == jour.isoweekday()]
 
 
 def blocs_du_jour(data, jour):
+    if session_finie(data, jour):
+        return []
     return [b for b in data["blocs_travail"] if b["jour"] == jour.isoweekday()]
 
 
@@ -173,7 +189,10 @@ def texte(data, jour):
     actifs = chantiers(data, jour)
     L = []
     L.append("MA JOURNÉE — %s %d %s" % (JOURS[jour.weekday()], jour.day, MOIS[jour.month - 1]))
-    if en_semaine_etudes(data, jour):
+    if session_finie(data, jour):
+        L.append("Session terminée — %s. Plus de cours, plus d'échéances."
+                 % data["session"]["nom"])
+    elif en_semaine_etudes(data, jour):
         L.append("Semaine d'études et d'encadrement — aucun cours")
     elif sem:
         L.append("Semaine %d sur 15" % sem)

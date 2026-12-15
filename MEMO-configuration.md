@@ -69,7 +69,11 @@ Réglages → Routines de l'app Claude, tous les jours à 6 h 30.
    18 septembre en clair. Maintenant tout vient de `donnees-session.json` : une échéance
    qui bouge se change à un seul endroit.
 5. **Les liens d'export Canva expirent** (~16 à 24 h). Le texte, lui, reste lisible pour toujours.
-6. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
+6. **La carte montrait des cours après la fin de la session.** L'horaire est hebdomadaire :
+   sans garde-fou, `carte.py` annonçait encore un cours le 16 décembre. `session_finie()`
+   coupe les cours et les blocs de travail après la dernière évaluation (15 décembre) ;
+   seules les tâches administratives survivent, parce qu'elles, elles restent dues.
+7. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
    l'environnement Claude. L'image doit être glissée à la main, ou passer par un lien.
 
 ## Points à confirmer auprès des profs
