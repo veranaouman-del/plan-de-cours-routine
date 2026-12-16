@@ -50,6 +50,17 @@ def semaine_de(data, jour):
     return courante
 
 
+def derniere_date(data):
+    """Dernier jour ou quelque chose est evalue, fin de session comprise."""
+    bornes = [d(data["session"]["fin"])]
+    bornes += [d(e["date"]) for e in data["evaluations"]]
+    return max(bornes)
+
+
+def session_terminee(data, jour):
+    return jour > derniere_date(data)
+
+
 def en_semaine_etudes(data, jour):
     a, b = data["session"]["semaine_etudes"]
     return d(a) <= jour <= d(b)
@@ -169,6 +180,8 @@ def avancement(data, jour):
 # Sortie texte (Slack : pas de tableaux Markdown, titres en MAJUSCULES)
 # --------------------------------------------------------------------------
 def texte(data, jour):
+    if session_terminee(data, jour):
+        return texte_cloture(data, jour)
     sem = semaine_de(data, jour)
     actifs = chantiers(data, jour)
     L = []
@@ -224,6 +237,32 @@ def texte(data, jour):
     return "\n".join(L)
 
 
+def texte_cloture(data, jour):
+    """Apres la derniere evaluation : plus d'horaire, plus d'echeances. Un bilan."""
+    fin = derniere_date(data)
+    s = data["session"]
+    L = []
+    L.append("SESSION TERMINÉE — %s" % s["nom"].upper())
+    L.append("Dernière évaluation : %s  —  nous sommes le %s %d %s."
+             % (court(fin), JOURS[jour.weekday()], jour.day, MOIS[jour.month - 1]))
+    L.append("")
+    L.append("PLUS AUCUNE ÉCHÉANCE AU CALENDRIER")
+    L.append("• Les cours et les blocs de travail de l'automne ne s'appliquent plus.")
+    L.append("• La carte du jour n'a plus rien à afficher tant qu'une nouvelle session n'est pas chargée.")
+    L.append("")
+    L.append("CE QUE LA SESSION CONTENAIT")
+    for c, info in data["cours"].items():
+        evs = [e for e in data["evaluations"] if e["cours"] == c]
+        L.append("• %s : %d évaluations, %d %% de la note"
+                 % (info["nom"], len(evs), sum(e["poids"] for e in evs)))
+    L.append("")
+    L.append("POUR REDÉMARRER À L'HIVER")
+    L.append("• M'envoyer les plans de cours de la session d'hiver et le nouvel horaire.")
+    L.append("• Je reconstruis donnees-session.json, et la carte du jour repart toute seule.")
+    L.append("• D'ici là, la routine quotidienne ne sert à rien : la mettre en pause.")
+    return "\n".join(L)
+
+
 def chantiers_tous(data, jour):
     """Toutes les échéances à venir, pas seulement celles en préparation."""
     out = []
@@ -251,6 +290,8 @@ def jx(reste):
 # Sortie image
 # --------------------------------------------------------------------------
 def image(data, jour, sortie):
+    if session_terminee(data, jour):
+        return texte_cloture(data, jour)
     from PIL import Image, ImageDraw, ImageFont
 
     W, H = 900, 1900   # canevas généreux, rogné à la fin sur la hauteur réelle
