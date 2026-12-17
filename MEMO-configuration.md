@@ -58,6 +58,18 @@ Une session peut créer un `cron`, mais il meurt avec elle et expire après 7 jo
 Pour une routine qui tient toute la session d'automne, coller le prompt ci-dessus dans
 Réglages → Routines de l'app Claude, tous les jours à 6 h 30.
 
+## Fin de session
+
+Passé la dernière évaluation au calendrier (`fin_session()` = la plus tardive entre
+`session.fin` et la dernière date d'évaluation), `carte.py` ne sort plus d'horaire :
+il sort une **carte de clôture** — bilan des évaluations, dossiers admin encore ouverts,
+marche à suivre pour repartir. Le mode image bascule lui aussi en texte : une image
+d'horaire périmé serait un mensonge.
+
+**Pour redémarrer à l'hiver** : remplacer `session`, `cours`, `horaire`, `blocs_travail`,
+`evaluations`, `lectures` et `taches_admin` dans `donnees-session.json`. Rien à toucher
+dans `carte.py` — la carte repart d'elle-même dès que les dates couvrent le jour courant.
+
 ## Pièges rencontrés, à ne pas refaire
 
 1. **Slack supprime les tableaux Markdown.** Utiliser des puces.
@@ -69,7 +81,11 @@ Réglages → Routines de l'app Claude, tous les jours à 6 h 30.
    18 septembre en clair. Maintenant tout vient de `donnees-session.json` : une échéance
    qui bouge se change à un seul endroit.
 5. **Les liens d'export Canva expirent** (~16 à 24 h). Le texte, lui, reste lisible pour toujours.
-6. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
+6. **Un correctif non commité est un correctif perdu.** Le conteneur est éphémère et le
+   dépôt est recloné à chaque session : le 16 décembre, la correction du cours fantôme a
+   été annoncée dans Slack mais jamais poussée, donc elle avait disparu le lendemain.
+   Committer et pousser **avant** d'annoncer quoi que ce soit.
+7. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
    l'environnement Claude. L'image doit être glissée à la main, ou passer par un lien.
 
 ## Points à confirmer auprès des profs

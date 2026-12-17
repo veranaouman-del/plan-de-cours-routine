@@ -82,13 +82,41 @@ def chantiers(data, jour):
     return sorted(actifs, key=lambda e: -e["score"])
 
 
+def fin_session(data):
+    """Dernier jour reel de la session : la plus tardive entre la fin annoncee
+    au plan et la derniere evaluation au calendrier."""
+    dates = [d(data["session"]["fin"])]
+    dates += [d(e["date"]) for e in data["evaluations"] if e.get("date")]
+    return max(dates)
+
+
+def session_terminee(data, jour):
+    """Passe ce jour-la, l'horaire et les blocs ne veulent plus rien dire."""
+    return jour > fin_session(data)
+
+
+def dossiers_ouverts(data, jour):
+    """Les taches admin encore en souffrance, une fois les cours finis."""
+    out = []
+    for t in data["taches_admin"]:
+        if t["pour"] == "recurrent" or t.get("fait"):
+            continue
+        if d(t["pour"]) < jour and t.get("urgent"):
+            out.append(t["quoi"])
+    return out
+
+
 def cours_du_jour(data, jour):
+    if session_terminee(data, jour):
+        return []
     if jour.isoweekday() > 5 or en_semaine_etudes(data, jour):
         return []
     return [c for c in data["horaire"] if c["jour"] == jour.isoweekday()]
 
 
 def blocs_du_jour(data, jour):
+    if session_terminee(data, jour):
+        return []
     return [b for b in data["blocs_travail"] if b["jour"] == jour.isoweekday()]
 
 
@@ -168,7 +196,40 @@ def avancement(data, jour):
 # --------------------------------------------------------------------------
 # Sortie texte (Slack : pas de tableaux Markdown, titres en MAJUSCULES)
 # --------------------------------------------------------------------------
+def cloture(data, jour):
+    """Carte de fin de session : plus d'horaire, plus d'echeances, seulement
+    ce qui survit a la session et la marche a suivre pour repartir."""
+    fin = fin_session(data)
+    L = []
+    L.append("SESSION TERMINÉE — %s" % data["session"]["nom"])
+    L.append("Dernière évaluation : %s  Plus un cours, plus un travail, plus un examen." % court(fin))
+    L.append("")
+
+    L.append("CE QUE LA SESSION A CONTENU")
+    for cle, c in data["cours"].items():
+        n = len([e for e in data["evaluations"] if e["cours"] == cle])
+        L.append("• %s — %d évaluations" % (c["nom"], n))
+    L.append("• %d au total." % len(data["evaluations"]))
+    L.append("")
+
+    ouverts = dossiers_ouverts(data, jour)
+    if ouverts:
+        L.append("CE QUI SURVIT À LA SESSION")
+        for o in ouverts:
+            L.append("• %s" % o)
+        L.append("• Plus de période de cours : le MIO est le seul canal qui reste.")
+        L.append("")
+
+    L.append("POUR REDÉMARRER À L'HIVER")
+    L.append("• M'envoyer les plans de cours et le nouvel horaire Omnivox.")
+    L.append("• Je reconstruis le planning ; la carte repart d'elle-même.")
+    L.append("• D'ici là, la routine de 6 h 30 n'a plus rien à apporter.")
+    return "\n".join(L)
+
+
 def texte(data, jour):
+    if session_terminee(data, jour):
+        return cloture(data, jour)
     sem = semaine_de(data, jour)
     actifs = chantiers(data, jour)
     L = []
@@ -387,7 +448,9 @@ def main():
     sortie = args[1] if len(args) > 1 else os.path.join(BASE, "ma_journee.png")
 
     data = charger()
-    if mode_texte:
+    if mode_texte or session_terminee(data, jour):
+        # Passe la fin de session, une image d'horaire serait un mensonge :
+        # on sort la carte de cloture, en texte, quoi qu'on ait demande.
         print(texte(data, jour))
     else:
         print(image(data, jour, sortie))
