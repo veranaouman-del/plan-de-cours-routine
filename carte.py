@@ -55,6 +55,38 @@ def en_semaine_etudes(data, jour):
     return d(a) <= jour <= d(b)
 
 
+def apres_session(data, jour):
+    """Vrai quand la session est finie : plus un seul cours, plus une seule echeance.
+
+    Sans ca, un vendredi de decembre affiche encore le cours de philo de 8 h 55 et
+    les taches admin de septembre. La carte doit se taire quand il n'y a plus rien.
+    """
+    if jour <= d(data["session"]["fin"]):
+        return False
+    return not [e for e in data["evaluations"]
+                if not e.get("fait") and d(e["date"]) >= jour]
+
+
+def bilan(data):
+    """Poids total evalue par cours, et ce qui reste en suspens."""
+    out = []
+    for cle, c in data["cours"].items():
+        total = sum(e["poids"] for e in data["evaluations"] if e["cours"] == cle)
+        out.append((cle, c["nom"], total))
+    return out
+
+
+def a_verifier(data):
+    """Les evaluations dont la date n'a jamais ete confirmee ET qui tombent dans la
+    derniere ligne droite. Une date incertaine en octobre s'est reglee d'elle-meme :
+    le cours a eu lieu, la note sortira. Une date incertaine en fin de session, prise
+    sur rendez-vous, peut encore n'avoir jamais eu lieu. Ce sont les seules a sortir."""
+    limite = d(data["session"]["fin"]) - dt.timedelta(days=7)
+    return sorted([e for e in data["evaluations"]
+                   if e.get("a_confirmer") and d(e["date"]) >= limite],
+                  key=lambda e: -e["poids"])
+
+
 # --------------------------------------------------------------------------
 # Moteur : qu'est-ce qui est actif aujourd'hui ?
 # --------------------------------------------------------------------------
@@ -169,6 +201,8 @@ def avancement(data, jour):
 # Sortie texte (Slack : pas de tableaux Markdown, titres en MAJUSCULES)
 # --------------------------------------------------------------------------
 def texte(data, jour):
+    if apres_session(data, jour):
+        return texte_bilan(data, jour)
     sem = semaine_de(data, jour)
     actifs = chantiers(data, jour)
     L = []
@@ -224,6 +258,45 @@ def texte(data, jour):
     return "\n".join(L)
 
 
+def texte_bilan(data, jour):
+    """La carte quand la session est terminee."""
+    fin = d(data["session"]["fin"])
+    L = []
+    L.append("SESSION TERMINÉE — AUTOMNE 2026")
+    L.append("%s %d %s — %d jours depuis le dernier cours"
+             % (JOURS[jour.weekday()].capitalize(), jour.day, MOIS[jour.month - 1], (jour - fin).days))
+    L.append("")
+
+    L.append("CE QUI EST DERRIÈRE MOI")
+    L.append("• 15 semaines, 5 cours, %d évaluations — toutes passées"
+             % len([e for e in data["evaluations"]]))
+    L.append("• Dernière échéance : %s, le %s"
+             % (max(data["evaluations"], key=lambda e: d(e["date"]))["titre"],
+                court(max(d(e["date"]) for e in data["evaluations"]))))
+    L.append("")
+
+    L.append("À VÉRIFIER AVANT DE TOURNER LA PAGE")
+    av = a_verifier(data)
+    if av:
+        for e in av:
+            L.append("• %s — %s (%d %%) : %s"
+                     % (data["cours"][e["cours"]]["nom"], e["titre"], e["poids"], e["a_confirmer"]))
+    else:
+        L.append("• Rien en suspens — toutes les dates ont ete confirmees")
+    L.append("")
+
+    L.append("MES PROCHAINS GESTES")
+    L.append("• Relever mes notes finales sur Omnivox / LÉA")
+    L.append("• Récupérer mes copies corrigées avant la fermeture du cégep")
+    L.append("• Choisir mes cours d'Hiver 2027 et refaire une carte pour la session")
+    L.append("")
+
+    L.append("POIDS TOTAL ÉVALUÉ, PAR COURS")
+    for _, nom, total in bilan(data):
+        L.append("• %s : %d %%" % (nom, total))
+    return "\n".join(L)
+
+
 def chantiers_tous(data, jour):
     """Toutes les échéances à venir, pas seulement celles en préparation."""
     out = []
@@ -250,8 +323,124 @@ def jx(reste):
 # --------------------------------------------------------------------------
 # Sortie image
 # --------------------------------------------------------------------------
+def image_bilan(data, jour, sortie):
+    """La carte-bilan, quand la session est terminee. Meme grammaire visuelle que la
+    carte du jour : bandeau, sections, bas sombre."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    W = 900
+    BG, GREEN, ORANGE = "#f9fafb", "#15803d", "#f4a261"
+    DARK, GREY, WHITE, LIGHT = "#2b2b2b", "#6b7280", "#ffffff", "#e5e7eb"
+    FD = "/usr/share/fonts/truetype/dejavu/"
+
+    def f(sz, b=False):
+        return ImageFont.truetype(FD + ("DejaVuSans-Bold.ttf" if b else "DejaVuSans.ttf"), sz)
+
+    img = Image.new("RGB", (W, 1400), BG)
+    dr = ImageDraw.Draw(img)
+
+    def enroule(txt, font, largeur):
+        mots, lignes, cur = txt.split(), [], ""
+        for m in mots:
+            essai = (cur + " " + m).strip()
+            if dr.textlength(essai, font=font) <= largeur:
+                cur = essai
+            else:
+                if cur:
+                    lignes.append(cur)
+                cur = m
+        if cur:
+            lignes.append(cur)
+        return lignes
+
+    fin = d(data["session"]["fin"])
+    dr.rectangle([0, 0, W, 168], fill=GREEN)
+    dr.text((40, 26), "SESSION TERMINÉE", font=f(46, True), fill=WHITE)
+    dr.text((42, 92), "Automne 2026  ·  24 août → 11 décembre  ·  15 semaines",
+            font=f(21), fill="#bbf7d0")
+    dr.text((42, 124), "%s %d %s" % (JOURS[jour.weekday()].capitalize(), jour.day,
+                                     MOIS[jour.month - 1]), font=f(19), fill="#86efac")
+
+    y = 200
+
+    def section(titre, y):
+        dr.text((40, y), titre, font=f(22, True), fill=GREEN)
+        dr.line([(40, y + 32), (W - 40, y + 32)], fill=LIGHT, width=2)
+        return y + 50
+
+    # bandeau de synthese
+    y = section("CE QUI EST DERRIÈRE MOI", y)
+    nb = len(data["evaluations"])
+    for libelle, valeur in (("Cours menés à terme", "5"),
+                            ("Évaluations passées", str(nb)),
+                            ("Part de la note jouée", "100 %")):
+        dr.rounded_rectangle([40, y, W - 40, y + 50], radius=10, fill=WHITE, outline=LIGHT, width=2)
+        dr.text((66, y + 14), libelle, font=f(19), fill=DARK)
+        dr.text((W - 150, y + 11), valeur, font=f(22, True), fill=GREEN)
+        y += 60
+
+    # a verifier
+    y += 10
+    y = section("À VÉRIFIER AVANT DE TOURNER LA PAGE", y)
+    av = a_verifier(data)
+    if av:
+        for e in av:
+            co = data["cours"][e["cours"]]
+            lignes = enroule("%s — %s" % (co["nom"], e["titre"]), f(19, True), W - 230)
+            lignes2 = enroule(e["a_confirmer"], f(16), W - 230)
+            h = 24 + 26 * len(lignes) + 22 * len(lignes2)
+            dr.rounded_rectangle([40, y, W - 40, y + h], radius=12, fill="#fff7ed",
+                                 outline=ORANGE, width=2)
+            dr.rectangle([40, y + 10, 46, y + h - 10], fill=ORANGE)
+            yy = y + 12
+            for ln in lignes:
+                dr.text((66, yy), ln, font=f(19, True), fill="#1f2937")
+                yy += 26
+            for ln in lignes2:
+                dr.text((66, yy), ln, font=f(16), fill="#9a5b1a")
+                yy += 22
+            dr.text((W - 128, y + 14), "%d %%" % e["poids"], font=f(32, True), fill=ORANGE)
+            y += h + 14
+    else:
+        dr.text((44, y), "Rien en suspens.", font=f(18), fill=GREY)
+        y += 40
+
+    # prochains gestes
+    y += 10
+    y = section("MES PROCHAINS GESTES", y)
+    for t in ("Relever mes notes finales sur Omnivox / LÉA",
+              "Récupérer mes copies corrigées avant la fermeture du cégep",
+              "Choisir mes cours d'Hiver 2027 et refaire une carte pour la session"):
+        dr.rounded_rectangle([44, y + 2, 66, y + 24], radius=5, outline=GREY, width=2)
+        for i, ln in enumerate(enroule(t, f(19), W - 150)):
+            dr.text((88, y + 1 + 24 * i), ln, font=f(19), fill=DARK)
+        y += 38
+
+    # bas sombre : poids evalue par cours
+    y += 18
+    bas = y + 196
+    dr.rectangle([0, y, W, bas], fill="#1f2937")
+    dr.text((40, y + 18), "POIDS TOTAL ÉVALUÉ, PAR COURS", font=f(16, True), fill="#9ca3af")
+    yy = y + 50
+    for cle, nom, total in bilan(data):
+        dr.text((40, yy), nom if dr.textlength(nom, font=f(16)) <= 250 else nom[:30],
+                font=f(16), fill=WHITE)
+        dr.rounded_rectangle([300, yy + 3, 300 + 480, yy + 17], radius=7, fill="#374151")
+        dr.rounded_rectangle([300, yy + 3, 300 + int(480 * total / 100), yy + 17], radius=7,
+                             fill=data["cours"][cle]["couleur"])
+        dr.text((W - 80, yy), "%d %%" % total, font=f(16, True), fill=WHITE)
+        yy += 28
+
+    img = img.crop((0, 0, W, bas))
+    img.save(sortie)
+    return sortie
+
+
 def image(data, jour, sortie):
     from PIL import Image, ImageDraw, ImageFont
+
+    if apres_session(data, jour):
+        return image_bilan(data, jour, sortie)
 
     W, H = 900, 1900   # canevas généreux, rogné à la fin sur la hauteur réelle
     BG, RED, ORANGE = "#f9fafb", "#e63946", "#f4a261"
