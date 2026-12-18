@@ -69,7 +69,13 @@ Réglages → Routines de l'app Claude, tous les jours à 6 h 30.
    18 septembre en clair. Maintenant tout vient de `donnees-session.json` : une échéance
    qui bouge se change à un seul endroit.
 5. **Les liens d'export Canva expirent** (~16 à 24 h). Le texte, lui, reste lisible pour toujours.
-6. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
+6. **Un correctif écrit pendant une exécution meurt avec elle s'il n'est pas commité.**
+   Le 16 décembre, la routine a corrigé le « cours fantôme » de `carte.py` et l'a annoncé
+   dans Slack et Notion — mais sans `git commit`. Le conteneur est éphémère : le 18, la
+   carte réaffichait les cours du vendredi, et les deux messages disaient le contraire.
+   **Toute modification de `carte.py` ou de `donnees-session.json` se termine par un
+   commit et un push**, sinon elle n'a pas eu lieu.
+7. **Le téléchargement de fichiers vers Slack est bloqué** par la politique réseau de
    l'environnement Claude. L'image doit être glissée à la main, ou passer par un lien.
 
 ## Points à confirmer auprès des profs
