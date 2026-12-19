@@ -58,6 +58,25 @@ Une session peut créer un `cron`, mais il meurt avec elle et expire après 7 jo
 Pour une routine qui tient toute la session d'automne, coller le prompt ci-dessus dans
 Réglages → Routines de l'app Claude, tous les jours à 6 h 30.
 
+## État au 19 décembre 2026 — session Automne 2026 terminée
+
+Les cours se sont arrêtés le **11 décembre**, la dernière évaluation au calendrier
+(cercles de discussion en littérature) était le **15 décembre**. Toutes les échéances
+du plan sont derrière. `carte.py` bascule donc en **mode clôture** : au lieu d'afficher
+une journée vide, il affiche où en est la session et comment réarmer le système.
+
+Pour l'**Hiver 2027** :
+
+1. Déposer les nouveaux plans de cours (PDF) à la racine du dépôt.
+2. Remplacer dans `donnees-session.json` les blocs `session`, `cours`, `horaire`,
+   `blocs_travail`, `evaluations`, `lectures`, `taches_admin`.
+3. Mettre `prochaine_session` à jour, ou l'effacer.
+
+Rien d'autre à toucher : `carte.py` et le plan de session lisent tout depuis le JSON.
+
+⚠ D'ici à ce que ce soit fait, la routine quotidienne de 6 h 30 ne sort plus rien d'utile.
+La mettre en pause dans Réglages → Routines, ou la laisser répéter le message de clôture.
+
 ## Pièges rencontrés, à ne pas refaire
 
 1. **Slack supprime les tableaux Markdown.** Utiliser des puces.

@@ -165,10 +165,49 @@ def avancement(data, jour):
     return out
 
 
+def session_close(data, jour):
+    """Vrai une fois la dernière évaluation de la session passée."""
+    fin = data["session"].get("fin_evaluations") or data["session"]["fin"]
+    return jour > d(fin)
+
+
+def texte_cloture(data, jour):
+    """Carte de fin de session : plus rien à planifier, on dit quoi faire ensuite."""
+    s = data["session"]
+    prochaine = data.get("prochaine_session", {})
+    L = []
+    L.append("MA JOURNÉE — %s %d %s" % (JOURS[jour.weekday()], jour.day, MOIS[jour.month - 1]))
+    L.append("SESSION %s TERMINÉE — rien à préparer aujourd'hui" % s["nom"].upper())
+    L.append("")
+
+    L.append("OÙ J'EN SUIS")
+    L.append("• Fin des cours : %s" % court(d(s["fin"])))
+    fin_ev = s.get("fin_evaluations")
+    if fin_ev:
+        L.append("• Dernière évaluation : %s" % court(d(fin_ev)))
+    L.append("• Toutes les échéances du plan sont passées — 100 % de la note est jouée dans les 5 cours")
+    L.append("")
+
+    restes = [t["quoi"] for t in data["taches_admin"] if t["pour"] != "recurrent" and d(t["pour"]) < jour]
+    if restes:
+        L.append("À RÉGLER HORS SESSION (si ce n'est pas déjà fait)")
+        for t in restes[:4]:
+            L.append("• %s" % t)
+        L.append("")
+
+    L.append("POUR RÉARMER LE SYSTÈME — %s" % prochaine.get("nom", "prochaine session"))
+    L.append("• %s" % prochaine.get("quoi_faire", "Mettre à jour donnees-session.json avec le nouvel horaire."))
+    L.append("• D'ici là, la carte du jour n'a plus rien à afficher : mettre la routine en pause")
+    L.append("  ou la laisser tourner, elle redira la même chose.")
+    return "\n".join(L)
+
+
 # --------------------------------------------------------------------------
 # Sortie texte (Slack : pas de tableaux Markdown, titres en MAJUSCULES)
 # --------------------------------------------------------------------------
 def texte(data, jour):
+    if session_close(data, jour):
+        return texte_cloture(data, jour)
     sem = semaine_de(data, jour)
     actifs = chantiers(data, jour)
     L = []
